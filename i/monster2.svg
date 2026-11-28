@@ -64,10 +64,13 @@
 <circle cx="96.43" cy="59.61" r="5.74" fill="#0b2434"/>
 <circle cx="99.55" cy="55.92" r="2.7" fill="#fdfdfe"/>
 <circle cx="91.76" cy="64.42" r="1.54" fill="#ffffff"/>
-<circle cx="69.52" cy="68.49" r="4.9" fill="#dee4e6"/>
-<circle cx="70.95" cy="67.68" r="3.17" fill="url(#iris2)"/>
+<!-- small eye: light halo shifted left and dark rim shifted right behind the white -->
+<circle cx="69" cy="68.4" r="5.45" fill="#5ac2de"/>
+<circle cx="70.3" cy="68.2" r="5.25" fill="#2984c1"/>
+<circle cx="69.65" cy="68.4" r="4.9" fill="url(#eyewhite)"/>
+<circle cx="70.94" cy="67.64" r="3.24" fill="url(#iris2)"/>
 <circle cx="71.09" cy="67.38" r="2.04" fill="#0a2131"/>
-<circle cx="72.27" cy="66.06" r="1.04" fill="#f8fafc"/>
+<circle cx="72.25" cy="66.06" r="1.02" fill="#fbfafc"/>
 <path fill="none" stroke="#1266b2" stroke-width="0.64" d="M65.37 101.64 C66.36 101.54 69.21 101.25 71.3 101.02 C73.39 100.79 75.48 100.65 77.89 100.26 C80.3 99.88 82.93 99.49 85.75 98.71 C88.57 97.93 91.94 96.73 94.8 95.56 C97.66 94.39 100.9 92.72 102.9 91.68 C104.9 90.64 105.24 90.29 106.79 89.32 C108.34 88.35 111.3 86.45 112.2 85.88"/>
 <!-- teeth: flat top tucked under the mouth line, rounded bottom; lit from the top -->
 <path fill="url(#tooth)" d="M66.75 102.08 C66.75 102.08 73.25 101.67 73.25 101.67 C73.25 101.67 73.46 103.6 73.37 104.6 C73.28 105.6 73.44 107.13 72.74 107.67 C72.04 108.21 70.04 107.89 69.2 107.85 C68.36 107.81 68.09 107.93 67.7 107.42 C67.31 106.91 66.99 105.69 66.83 104.8 C66.67 103.91 66.75 102.08 66.75 102.08 Z"/>
