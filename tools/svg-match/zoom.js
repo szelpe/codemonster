@@ -1,6 +1,6 @@
 // Visual comparison at high zoom: the reference (bilinear upscale) on top, then each SVG/model
 // rendered as a true vector at the same zoom. Use this to judge how it LOOKS, not just the score.
-// Usage: node zoom.js <ref.png> <out.png> <x0> <y0> <w> <h> <zoom> <svg-or-model> [more ...]
+// Usage: node zoom.js <ref-image> <out.png> <x0> <y0> <w> <h> <zoom> <svg-or-model> [more ...]
 // Optional anchors overlay: set ANCHORS=1 to draw every pts anchor (red, corners larger).
 const fs = require('fs');
 const { load } = require('./compare.js');

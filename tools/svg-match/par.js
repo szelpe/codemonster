@@ -1,4 +1,4 @@
-// Parallel coordinate descent. Usage: node par.js <in-model.svg> <ref.png> <out-model.svg> [seconds] [tol=24] [workers=cores-2]
+// Parallel coordinate descent. Usage: node par.js <in-model.svg> <ref-image> <out-model.svg> [seconds] [tol=24] [workers=cores-2]
 // Every number in the SVG body (coords, radii, colours, gradient stops, opacities) is a
 // parameter. Each round, workers sweep disjoint random subsets from the same state; the
 // main thread merges their moves and keeps whatever lowers the loss.

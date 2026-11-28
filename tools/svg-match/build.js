@@ -1,12 +1,12 @@
 // Turn a tuned model into the final SVG and sanity-check it.
-// Usage: node build.js <model.svg> <out.svg> [ref.png]
+// Usage: node build.js <model.svg> <out.svg> [ref-image]
 // - strips data-tune markers, expands pts anchors to paths (gen.js), rgb() -> hex
 // - fails on values browsers reject or that signal a runaway optimiser:
 //   negative/zero radii, negative rx/ry/width/height/stroke-width, NaN
 // - warns about hooks: a smooth (non-corner) anchor where the outline turns back by more than
 //   100°. Tuning sometimes swaps two neighbouring anchors, which shows up as a tiny loop/bump
 //   that the pixel score can't see. Fix those by hand (respace the anchors) before shipping.
-// - with ref.png, prints the final score
+// - with a reference image, prints the final score
 const fs = require('fs');
 const { gen } = require('./gen.js');
 const [inP, outP, refP] = process.argv.slice(2);

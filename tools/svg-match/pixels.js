@@ -1,15 +1,15 @@
 // Read the reference image as data instead of guessing from a picture.
 // Usage:
-//   node pixels.js <ref.png> grid <x0> <y0> <x1> <y1> <out.png> [zoom=12]
+//   node pixels.js <ref-image> grid <x0> <y0> <x1> <y1> <out.png> [zoom=12]
 //       zoomed nearest-neighbour crop with a 1px grid and red lines every 5px (coords = image pixels)
-//   node pixels.js <ref.png> hex <x0> <y0> <x1> <y1>
+//   node pixels.js <ref-image> hex <x0> <y0> <x1> <y1>
 //       prints each pixel as 3 hex nibbles of R,G,B ("4bd" ≈ rgb(64,176,208)), "...." if transparent
-//   node pixels.js <ref.png> rgb <x>,<y> [<x>,<y> ...]
+//   node pixels.js <ref-image> rgb <x>,<y> [<x>,<y> ...]
 //       exact RGBA values at points (sample fills from here)
-//   node pixels.js <ref.png> edges <axis> <from> <to> <step> <scanStart> <dir> [threshold=215]
+//   node pixels.js <ref-image> edges <axis> <from> <to> <step> <scanStart> <dir> [threshold=215]
 //       sub-pixel alpha edge crossings: axis=row scans along x at each y in [from,to]; axis=col scans along y.
 //       Starts at scanStart and walks in dir (+1/-1) until alpha crosses threshold. Use it to measure outlines.
-//   node pixels.js <ref.png> palette [n=30]
+//   node pixels.js <ref-image> palette [n=30]
 //       most common colours (5-bit quantised) among opaque pixels
 const fs = require('fs');
 const { load } = require('./compare.js');

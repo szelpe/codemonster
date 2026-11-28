@@ -1,5 +1,5 @@
 // Side-by-side pixel diff of a region: reference | SVG render | mismatches in red.
-// Usage: node diff.js <ref.png> <svg-or-model> <x0> <y0> <w> <h> <zoom> <out.png> [tol=24]
+// Usage: node diff.js <ref-image> <svg-or-model> <x0> <y0> <w> <h> <zoom> <out.png> [tol=24]
 // Pixels are blown up nearest-neighbour so you see exactly which pixels miss.
 const fs = require('fs');
 const { load, render, score } = require('./compare.js');

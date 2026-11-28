@@ -1,11 +1,12 @@
-// Usage: node compare.js <svg> <png> [tol=24] [diffOut.png]
-// Renders the SVG at the PNG's size and reports the share of matching pixels.
+// Usage: node compare.js <svg> <ref-image> [tol=24] [diffOut.png]
+// The reference can be PNG, JPEG, GIF, WebP, BMP or SVG (TIFF/AVIF/HEIC with sharp) - see image.js.
+// Renders the SVG at the reference's size and reports the share of matching pixels.
 // A pixel matches when premultiplied R,G,B and alpha all differ by <= tol (0-255).
 const fs = require('fs');
 const { Resvg } = require('@resvg/resvg-js');
 const { PNG } = require('pngjs');
 
-function load(png) { return PNG.sync.read(fs.readFileSync(png)); }
+const { load } = require('./image.js');
 
 // Renders at SS x the size and box-filters down (in premultiplied space) for
 // accurate edge coverage, closer to browsers' analytic anti-aliasing.
