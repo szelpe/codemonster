@@ -14,8 +14,8 @@
 <linearGradient id="brow" x1="0" y1="0" x2="0" y2="1"><stop offset="0.158" stop-color="rgb(255,222,128)"/><stop offset="0.556" stop-color="rgb(249,189,107)"/><stop offset="1" stop-color="rgb(247,137,72)"/></linearGradient>
 <radialGradient id="iris" cx="0.518" cy="0.58" r="0.504"><stop offset="0.014" stop-color="rgb(106,201,255)"/><stop offset="0.47" stop-color="rgb(122,208,242)"/></radialGradient>
 <radialGradient id="iris2" cx="0.82" cy="0.699" r="0.473"><stop offset="0.99" stop-color="rgb(115,206,240)"/><stop offset="0.996" stop-color="rgb(135,213,244)"/></radialGradient>
-<linearGradient id="tooth" x1="0" y1="0" x2="1" y2="1"><stop offset="0.01" stop-color="rgb(238,244,247)"/><stop offset="1" stop-color="rgb(203,200,197)"/></linearGradient>
-<linearGradient id="tooth2" x1="0" y1="0" x2="1" y2="1"><stop offset="0.009" stop-color="rgb(224,231,233)"/><stop offset="0.996" stop-color="rgb(222,217,217)"/></linearGradient>
+<linearGradient id="tooth" x1="0" y1="0.2" x2="1" y2="0.8"><stop offset="0.066" stop-color="#f9f9f9"/><stop offset="0.553" stop-color="#d6d8d9"/><stop offset="1" stop-color="#c8ccd0"/></linearGradient>
+<linearGradient id="tooth2" x1="0.9" y1="0" x2="0.1" y2="1"><stop offset="0.315" stop-color="#f6f6f6"/><stop offset="0.533" stop-color="#dcdede"/><stop offset="0.725" stop-color="#cdd0d2"/></linearGradient>
 <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0.053" stop-color="rgb(255,255,254)" stop-opacity="1"/><stop offset="0" stop-color="rgb(255,254,255)" stop-opacity="0.87"/><stop offset="0.745" stop-color="rgb(171,213,234)" stop-opacity="0.495"/><stop offset="0.964" stop-color="rgb(121,182,218)" stop-opacity="0.165"/></linearGradient>
 <radialGradient id="horn-l" cx="0.442" cy="0.197" r="0.689"><stop offset="0.021" stop-color="rgb(255,220,124)"/><stop offset="0.677" stop-color="rgb(247,147,30)"/><stop offset="0.988" stop-color="rgb(247,147,31)"/></radialGradient>
 <radialGradient id="horn-r" cx="0.558" cy="0.202" r="0.767"><stop offset="0" stop-color="rgb(255,223,128)"/><stop offset="0.599" stop-color="rgb(247,147,31)"/><stop offset="0.972" stop-color="rgb(247,147,30)"/></radialGradient>
@@ -69,6 +69,7 @@
 <circle cx="71.09" cy="67.38" r="2.04" fill="rgb(10,33,49)"/>
 <circle cx="72.27" cy="66.06" r="1.04" fill="rgb(248,250,252)"/>
 <path fill="none" stroke="rgb(18,102,178)" stroke-width="0.64" pts="65.37 101.64 71.3 101.02 77.89 100.26 85.75 98.71 94.8 95.56 102.9 91.68 106.79 89.32 112.2 85.88"/>
-<rect x="66.83" y="101.8" width="6.5" height="5.92" rx="0.84" fill="url(#tooth)"/>
-<path fill="url(#tooth2)" pts="103.54 91.92c 110.53 87.14c 109.66 96.46c 103.89 96.5c"/>
+<!-- teeth: flat top tucked under the mouth line, rounded bottom; lit from the top -->
+<path fill="url(#tooth)" pts="66.75 102.08c 73.25 101.67c 73.37 104.6 72.74 107.67 69.2 107.85 67.7 107.42 66.83 104.8"/>
+<path fill="url(#tooth2)" pts="103.66 91.81c 110.38 87.32c 110.17 91.72 109.76 94.14 108.81 96.39 104.8 96.58 103.79 95.45 103.56 93.2"/>
 </svg>

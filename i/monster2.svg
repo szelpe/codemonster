@@ -14,8 +14,8 @@
 <linearGradient id="brow" x1="0" y1="0" x2="0" y2="1"><stop offset="0.158" stop-color="#ffde80"/><stop offset="0.556" stop-color="#f9bd6b"/><stop offset="1" stop-color="#f78948"/></linearGradient>
 <radialGradient id="iris" cx="0.518" cy="0.58" r="0.504"><stop offset="0.014" stop-color="#6ac9ff"/><stop offset="0.47" stop-color="#7ad0f2"/></radialGradient>
 <radialGradient id="iris2" cx="0.82" cy="0.699" r="0.473"><stop offset="0.99" stop-color="#73cef0"/><stop offset="0.996" stop-color="#87d5f4"/></radialGradient>
-<linearGradient id="tooth" x1="0" y1="0" x2="1" y2="1"><stop offset="0.01" stop-color="#eef4f7"/><stop offset="1" stop-color="#cbc8c5"/></linearGradient>
-<linearGradient id="tooth2" x1="0" y1="0" x2="1" y2="1"><stop offset="0.009" stop-color="#e0e7e9"/><stop offset="0.996" stop-color="#ded9d9"/></linearGradient>
+<linearGradient id="tooth" x1="0" y1="0.2" x2="1" y2="0.8"><stop offset="0.066" stop-color="#f9f9f9"/><stop offset="0.553" stop-color="#d6d8d9"/><stop offset="1" stop-color="#c8ccd0"/></linearGradient>
+<linearGradient id="tooth2" x1="0.9" y1="0" x2="0.1" y2="1"><stop offset="0.315" stop-color="#f6f6f6"/><stop offset="0.533" stop-color="#dcdede"/><stop offset="0.725" stop-color="#cdd0d2"/></linearGradient>
 <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0.053" stop-color="#fffffe" stop-opacity="1"/><stop offset="0" stop-color="#fffeff" stop-opacity="0.87"/><stop offset="0.745" stop-color="#abd5ea" stop-opacity="0.495"/><stop offset="0.964" stop-color="#79b6da" stop-opacity="0.165"/></linearGradient>
 <radialGradient id="horn-l" cx="0.442" cy="0.197" r="0.689"><stop offset="0.021" stop-color="#ffdc7c"/><stop offset="0.677" stop-color="#f7931e"/><stop offset="0.988" stop-color="#f7931f"/></radialGradient>
 <radialGradient id="horn-r" cx="0.558" cy="0.202" r="0.767"><stop offset="0" stop-color="#ffdf80"/><stop offset="0.599" stop-color="#f7931f"/><stop offset="0.972" stop-color="#f7931e"/></radialGradient>
@@ -69,6 +69,7 @@
 <circle cx="71.09" cy="67.38" r="2.04" fill="#0a2131"/>
 <circle cx="72.27" cy="66.06" r="1.04" fill="#f8fafc"/>
 <path fill="none" stroke="#1266b2" stroke-width="0.64" d="M65.37 101.64 C66.36 101.54 69.21 101.25 71.3 101.02 C73.39 100.79 75.48 100.65 77.89 100.26 C80.3 99.88 82.93 99.49 85.75 98.71 C88.57 97.93 91.94 96.73 94.8 95.56 C97.66 94.39 100.9 92.72 102.9 91.68 C104.9 90.64 105.24 90.29 106.79 89.32 C108.34 88.35 111.3 86.45 112.2 85.88"/>
-<rect x="66.83" y="101.8" width="6.5" height="5.92" rx="0.84" fill="url(#tooth)"/>
-<path fill="url(#tooth2)" d="M103.54 91.92 C103.54 91.92 110.53 87.14 110.53 87.14 C110.53 87.14 109.66 96.46 109.66 96.46 C109.66 96.46 103.89 96.5 103.89 96.5 C103.89 96.5 103.54 91.92 103.54 91.92 Z"/>
+<!-- teeth: flat top tucked under the mouth line, rounded bottom; lit from the top -->
+<path fill="url(#tooth)" d="M66.75 102.08 C66.75 102.08 73.25 101.67 73.25 101.67 C73.25 101.67 73.46 103.6 73.37 104.6 C73.28 105.6 73.44 107.13 72.74 107.67 C72.04 108.21 70.04 107.89 69.2 107.85 C68.36 107.81 68.09 107.93 67.7 107.42 C67.31 106.91 66.99 105.69 66.83 104.8 C66.67 103.91 66.75 102.08 66.75 102.08 Z"/>
+<path fill="url(#tooth2)" d="M103.66 91.81 C103.66 91.81 110.38 87.32 110.38 87.32 C110.38 87.32 110.27 90.58 110.17 91.72 C110.07 92.86 109.99 93.36 109.76 94.14 C109.53 94.92 109.64 95.98 108.81 96.39 C107.98 96.8 105.64 96.74 104.8 96.58 C103.96 96.42 104 96.01 103.79 95.45 C103.58 94.89 103.58 93.81 103.56 93.2 C103.54 92.59 103.66 91.81 103.66 91.81 Z"/>
 </svg>
