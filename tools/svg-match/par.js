@@ -1,7 +1,13 @@
-// Parallel coordinate descent. Usage: node par.js <in.svg> <ref.png> <out.svg> [seconds] [tol=24] [workers=14]
+// Parallel coordinate descent. Usage: node par.js <in-model.svg> <ref.png> <out-model.svg> [seconds] [tol=24] [workers=cores-2]
 // Every number in the SVG body (coords, radii, colours, gradient stops, opacities) is a
 // parameter. Each round, workers sweep disjoint random subsets from the same state; the
 // main thread merges their moves and keeps whatever lowers the loss.
+// Writes <out-model.svg> (still a model) and <out-model.out.svg> (rendered SVG) after every round.
+// Environment:
+//   BOUND=n      coords move at most ±n px, sizes ±40%, opacities ±0.3 (always set this)
+//   TUNE_ONLY=1  only elements carrying data-tune="1" are tuned (tag with tag.js)
+//   METRIC=1     rank by mismatched-pixel count first (final polish only; check hue drift after)
+// Hex colours (#rrggbb) are never tuned; write a colour as rgb(r,g,b) to let it move.
 const fs = require('fs');
 const { Worker, isMainThread, parentPort, workerData } = require('worker_threads');
 const { load, render: renderSvg, score } = require('./compare.js');
@@ -73,7 +79,7 @@ function makeLoss(R, W, H) {
 
 if (isMainThread) {
   const [inPath, refPath, outPath, secArg, tolArg, wArg] = process.argv.slice(2);
-  const seconds = Number(secArg ?? 300), tol = Number(tolArg ?? 24), K = Number(wArg ?? 14);
+  const seconds = Number(secArg ?? 300), tol = Number(tolArg ?? 24), K = Number(wArg ?? Math.max(1, require('os').cpus().length - 2));
   const ref = load(refPath), W = ref.width, H = ref.height;
   const { chunks, params } = parse(fs.readFileSync(inPath, 'utf8'));
   const loss = makeLoss(ref.data, W, H);

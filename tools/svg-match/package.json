@@ -4,7 +4,7 @@
   "description": "Measure and optimise how closely an SVG reproduces a reference PNG",
   "scripts": {
     "compare": "node compare.js ../../i/monster2.svg ../../i/monster2.png 24",
-    "build": "node gen.js monster2.model.svg ../../i/monster2.svg"
+    "build": "node build.js monster2.model.svg ../../i/monster2.svg ../../i/monster2.png"
   },
   "dependencies": {
     "@resvg/resvg-js": "2.6.2",
