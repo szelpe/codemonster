@@ -2868,7 +2868,7 @@ var lessons =
       en: "If not, try commenting out one of the<span class=tutor-code>fillSquare()</span>lines (using<span class=tutor-code>//</span>) so you can see what the other is drawing.",
       de: "Probier eine nach der anderen<span class=tutor-code>fillSquare()</span>Zeilen auszukommentieren (mit<span class=tutor-code>//</span>) damit du sehen kannst was die anderen zeichnen.",
       jp: "もし分からないなら、<span class=tutor-code>fillSquare()</span>をどれか1つ、コメントアウトしてごらん（<span class=tutor-code>//</span>を使おう）。もう1つの<span class=tutor-code>fillSquare()</span>で何をかいているのかが分かるよ。",
-      hu: "Ha nem, próbáld megjegyzéssé alakítani az egyik<span class=tutor-code>fillSquare()</span>sort (a<span class=tutor-code>//</span>jellel), hogy lásd, mit rajzol a másik.",
+      hu: "Ha nem, próbáld meg kikommentelni az egyik<span class=tutor-code>fillSquare()</span>sort (a<span class=tutor-code>//</span>jellel), hogy lásd, mit rajzol a másik.",
       nl: "Zo niet, maak dan van een van de<span class=tutor-code>fillSquare()</span>regels commentaar (met<span class=tutor-code>//</span>), zodat je kunt zien wat de andere tekent."
     }
   },
@@ -3031,7 +3031,7 @@ var lessons =
       en: "Try commenting out the<span class=tutor-code>clearRect()</span>.  That's kind of cool, isn't it?",
       de: "Kommentier auch mal das<span class=tutor-code>clearRect()</span>aus (mit //). Cool, oder?",
       jp: "<span class=tutor-code>clearRect()</span>をコメントアウトしてみて。すごくない？",
-      hu: "Próbáld meg kikommentezni a<span class=tutor-code>clearRect()</span>sort.  Elég menő, ugye?",
+      hu: "Próbáld meg kikommentelni a<span class=tutor-code>clearRect()</span>sort.  Elég menő, ugye?",
       nl: "Probeer de<span class=tutor-code>clearRect()</span>eens weg te commentariëren.  Dat is best gaaf, hè?"
     }
   },
@@ -3066,7 +3066,7 @@ var lessons =
       en: "What happens if you comment out the<span class=tutor-code>clearRect()</span>?",
       de: "Was passiert wenn du<span class=tutor-code>clearRect()</span>auskommentierst?",
       jp: "<span class=tutor-code>clearRect()</span>をコメントアウトしたら、何が起こるかな？",
-      hu: "Mi történik, ha kikommentezed a<span class=tutor-code>clearRect()</span>sort?",
+      hu: "Mi történik, ha kikommenteled a<span class=tutor-code>clearRect()</span>sort?",
       nl: "Wat gebeurt er als je de<span class=tutor-code>clearRect()</span>weg commentarieert?"
     }
   },
