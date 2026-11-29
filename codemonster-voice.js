@@ -18,7 +18,23 @@ var CodeMonsterVoice = (function () {
 		en: { '(': 'open bracket', ')': 'close bracket', '{': 'curly bracket', '}': 'closing curly bracket',
 			';': 'semicolon', '"': 'quote mark', "'": 'quote mark', ',': 'comma', '.': 'dot',
 			'=': 'equals', '+': 'plus', '-': 'minus', '*': 'times', '/': 'slash',
-			'[': 'square bracket', ']': 'closing square bracket', '<': 'less than', '>': 'greater than' }
+			'[': 'square bracket', ']': 'closing square bracket', '<': 'less than', '>': 'greater than' },
+		de: { '//': 'zwei Schrägstriche', '||': 'oder', '&&': 'und', '%': 'modulo', '[]': 'leere eckige Klammern', '(': 'Klammer auf', ')': 'Klammer zu', '{': 'geschweifte Klammer auf', '}': 'geschweifte Klammer zu',
+			';': 'Strichpunkt', '"': 'Anführungszeichen', "'": 'Anführungszeichen', ',': 'Komma', '.': 'Punkt',
+			'=': 'ist gleich', '+': 'plus', '-': 'minus', '*': 'mal', '/': 'Schrägstrich',
+			'[': 'eckige Klammer auf', ']': 'eckige Klammer zu', '<': 'kleiner als', '>': 'größer als' },
+		jp: { '//': 'スラッシュふたつ', '||': 'または', '&&': 'かつ', '%': 'あまり', '[]': 'からのかくかっこ', '(': 'かっこ', ')': 'かっことじ', '{': 'なみかっこ', '}': 'なみかっことじ',
+			';': 'セミコロン', '"': 'ダブルクォート', "'": 'クォート', ',': 'カンマ', '.': 'ドット',
+			'=': 'イコール', '+': 'プラス', '-': 'マイナス', '*': 'かける', '/': 'スラッシュ',
+			'[': 'かくかっこ', ']': 'かくかっことじ', '<': 'しょうなり', '>': 'だいなり' },
+		hu: { '//': 'két per jel', '||': 'vagy', '&&': 'és', '%': 'maradék', '[]': 'üres szögletes zárójel', '(': 'nyitó zárójel', ')': 'záró zárójel', '{': 'nyitó kapcsos zárójel', '}': 'záró kapcsos zárójel',
+			';': 'pontosvessző', '"': 'idézőjel', "'": 'aposztróf', ',': 'vessző', '.': 'pont',
+			'=': 'egyenlő', '+': 'plusz', '-': 'mínusz', '*': 'szorozva', '/': 'per jel',
+			'[': 'nyitó szögletes zárójel', ']': 'záró szögletes zárójel', '<': 'kisebb mint', '>': 'nagyobb mint' },
+		nl: { '//': 'twee schuine strepen', '||': 'of', '&&': 'en', '%': 'modulo', '[]': 'lege blokhaken', '(': 'haakje openen', ')': 'haakje sluiten', '{': 'accolade openen', '}': 'accolade sluiten',
+			';': 'puntkomma', '"': 'aanhalingsteken', "'": 'apostrof', ',': 'komma', '.': 'punt',
+			'=': 'is gelijk aan', '+': 'plus', '-': 'min', '*': 'keer', '/': 'schuine streep',
+			'[': 'blokhaak openen', ']': 'blokhaak sluiten', '<': 'kleiner dan', '>': 'groter dan' }
 	};
 	var ENTITIES = { nbsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", '#39': "'" };
 
