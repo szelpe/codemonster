@@ -1,3 +1,5 @@
 i18fy.js
 .claude/worktrees/
 .claude/settings.local.json
+# Local secrets written by `elevenlabs onboard`
+/.env

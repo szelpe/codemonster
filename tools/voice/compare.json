@@ -9,7 +9,7 @@
       "provider": "elevenlabs",
       "label": "ElevenLabs v4",
       "model": "eleven_v4",
-      "voice": "JBFqnCBsd6RMkjVDRZzb",
+      "voice": "e2EroTPmffXPc9Pf0VyN",
       "settings": { "stability": 0.45, "similarity_boost": 0.75, "style": 0.3, "speed": 0.9 },
       "price": "≈ $40–80 per 1M characters (sold as monthly plans)",
       "notes": "One voice speaks every language. Swap \"voice\" for a voice you made with Voice Design."
@@ -19,7 +19,7 @@
       "provider": "elevenlabs",
       "label": "ElevenLabs Flash v2.5",
       "model": "eleven_flash_v2_5",
-      "voice": "JBFqnCBsd6RMkjVDRZzb",
+      "voice": "e2EroTPmffXPc9Pf0VyN",
       "settings": { "stability": 0.45, "similarity_boost": 0.75, "style": 0.3, "speed": 0.9 },
       "price": "≈ half the credits of v4",
       "notes": "Cheaper and faster, a little less lively."

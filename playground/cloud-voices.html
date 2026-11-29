@@ -106,7 +106,7 @@ td.play { text-align: center; white-space: nowrap; }
     <ol>
       <li>Make an <b>ElevenLabs</b> account at elevenlabs.io and create an API key (in your profile, under API keys).</li>
       <li>Make a <b>Mistral</b> account at console.mistral.ai and create an API key (it may need billing set up).</li>
-      <li>Put both keys in <code>tools/voice/.env</code> (git ignores this file):
+      <li>Put both keys in <code>.env</code> in the repo folder, or in <code>tools/voice/.env</code> (git ignores both). <code>npx @elevenlabs/cli onboard init</code> writes the ElevenLabs one for you:
         <pre>ELEVENLABS_API_KEY=...
 MISTRAL_API_KEY=...</pre></li>
       <li>Optional, for "one cloned voice" on Mistral: save a short clip of a voice you have the rights to (for example you, doing a friendly monster voice, 10–30 seconds) as <code>tools/voice/ref/monster.mp3</code>.</li>

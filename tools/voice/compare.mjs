@@ -8,7 +8,7 @@
 //   npm run compare -- --voices elevenlabs     list the voices on your account
 //   npm run compare -- --voices mistral --lang hu
 //
-// API keys go in tools/voice/.env (git ignores it):
+// API keys go in tools/voice/.env or the repo's .env (git ignores both):
 //   ELEVENLABS_API_KEY=...
 //   MISTRAL_API_KEY=...
 
@@ -24,7 +24,11 @@ const root = path.resolve(here, '../..');
 const require = createRequire(import.meta.url);
 const voice = require(path.join(root, 'codemonster-voice.js'));
 const config = JSON.parse(fs.readFileSync(path.join(here, 'compare.json'), 'utf8'));
-if (fs.existsSync(path.join(here, '.env'))) { process.loadEnvFile(path.join(here, '.env')); }
+// Keys come from tools/voice/.env or the repo's .env (where `elevenlabs
+// onboard` puts its key); both are ignored by git.
+for (const envFile of [path.join(here, '.env'), path.join(root, '.env')]) {
+	if (fs.existsSync(envFile)) { process.loadEnvFile(envFile); }
+}
 
 const args = process.argv.slice(2);
 const option = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : null; };
