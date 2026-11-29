@@ -169,13 +169,16 @@ errorHint.mousedown(function() {
 // fromTyping: true when this runs because the kid edited the code
 function updatePreview(fromTyping) {
     var code = editor.getValue();
-    var okay = JSHINT(code, {'undef': true, browser: true, curly: true, predef: predefForJSHint});
-	if (!okay) {
+	// Semicolons are optional (asi), like in real JavaScript.  The few places
+	// where leaving one out really goes wrong get the semicolon hint instead.
+    var okay = JSHINT(code, {'undef': true, browser: true, curly: true, asi: true, predef: predefForJSHint});
+	var error = asiPitfallError(code) ||
+		(okay ? sameLineSemicolonError(code) : JSHINT.errors[0]);
+	if (error) {
 		// There is an error, but we don't want to show it right away.  Let's give them
 		// time to keep typing and fix it.  If there is no typing for a few seconds, then
 		// show the hint.  If a hint is already showing, update it straight away.
 		var waitTime = errorHintShowing ? 1 : 3000;  // In ms
-		var error = JSHINT.errors[0];
 		clearTimeout(updatePreviewTimeout);
 		updatePreviewTimeout = setTimeout(function() { showErrorHint(error); }, waitTime);
 		return;
@@ -224,6 +227,67 @@ function updatePreview(fromTyping) {
     preview.open();
     preview.write(canvasHTML);
     preview.close();
+}
+
+function missingSemicolonError(code, line) {
+	return { line: line, reason: "Missing semicolon.", evidence: code.split(/\r?\n/)[line - 1] };
+}
+
+// JavaScript only fills in a missing semicolon at the end of a line, so two
+// statements on one line still need one between them.  JSHint's asi option
+// lets that slip through, so ask JSHint again without it and keep only the
+// complaints with more code after them on the same line.
+function sameLineSemicolonError(code) {
+	JSHINT(code, {'undef': true, browser: true, curly: true, maxerr: 1e6, predef: predefForJSHint});
+	var lines = code.split(/\r?\n/);
+	for (var i = 0; i < JSHINT.errors.length; i++) {
+		var e = JSHINT.errors[i];
+		if (!e || e.reason !== "Missing semicolon.") { continue; }
+		var rest = (lines[e.line - 1] || "").slice(e.character - 1).replace(/^\s+/, "");
+		if (rest !== "" && !/^(\/\/|\/\*|\})/.test(rest)) {
+			return missingSemicolonError(code, e.line);
+		}
+	}
+	return null;
+}
+
+// The two ways leaving out semicolons can quietly change what code does:
+// - A line that starts with ( or [ gets glued onto the line before it when
+//   that line has no semicolon, so  c.fillRect(1, 2, 3, 4)  then
+//   [1, 2].forEach(...)  on the next line runs as one broken statement.
+//   Point at the line that needs the semicolon.
+// - A return at the end of a line returns right there, and whatever is on
+//   the next line never runs.
+// Strings and comments are skipped with CodeMirror's tokenizer, like in
+// instrumentCodeForInfiniteLoops().
+function asiPitfallError(code) {
+	var mode = CodeMirror.getMode(editorOptions, editorOptions.mode);
+	var state = CodeMirror.startState(mode);
+	var codeLines = code.split(/\r?\n/);
+	var lastToken = null, lastLine = 0;
+	for (var i = 0; i < codeLines.length; i++) {
+		var stream = new CodeMirror.StringStream(codeLines[i]);
+		var first = true;
+		while (!stream.eol()) {
+			var style = mode.token(stream, state);
+			var text = stream.string.slice(stream.start, stream.pos);
+			stream.start = stream.pos;
+			if (/^\s*$/.test(text) || style == "comment") { continue; }
+			if (first && lastToken && lastToken.text == "return" && text != "}" && text != ";") {
+				return { line: lastLine, reason: "Line breaking error 'return'.", evidence: codeLines[lastLine - 1] };
+			}
+			// Keywords are left out: after return, if or else it is not a glue problem
+			if (first && (text == "(" || text == "[") && lastToken && lastToken.style != "keyword" &&
+				(/^[\w$]/.test(lastToken.text) || lastToken.style == "string" ||
+				 lastToken.text == ")" || lastToken.text == "]")) {
+				return missingSemicolonError(code, lastLine);
+			}
+			first = false;
+			lastToken = { text: text, style: style };
+			lastLine = i + 1;
+		}
+	}
+	return null;
 }
 
 function additionalSyntaxChecks(code) {
@@ -308,7 +372,7 @@ function instrumentCodeForInfiniteLoops(code) {
 	// The complexity around the clearInterval is because, when the frame is
 	// reloaded, it does not clear the setInterval (which is a little surprising),
 	// so it is important to clear it manually.
-	code = 'var cmRunStepCount = 0;\nvar cmExecMonId = setInterval(function() { cmRunStepCount = 0; }, 10000);\ndocument.stopExecutionMonitor = function() { clearInterval(cmExecMonId); }\n' + code;
+	code = 'var cmRunStepCount = 0;\nvar cmExecMonId = setInterval(function() { cmRunStepCount = 0; }, 10000);\ndocument.stopExecutionMonitor = function() { clearInterval(cmExecMonId); };\n' + code;
 
 	return code;
 }
