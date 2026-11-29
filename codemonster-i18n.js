@@ -1,11 +1,13 @@
 // Some internationalization needed here which is not part of the lesson
 
-var availableLanguages = [ "en", "de", "jp" ];
+var availableLanguages = [ "en", "de", "jp", "hu", "nl" ];
 
 var congratsMessage = {
   en: "Great, you did it!",
   de: "Klasse gemacht!",
-  jp: "やった！"
+  jp: "やった！",
+  hu: "Szuper, sikerült!",
+  nl: "Goed zo, het is gelukt!"
 };
 
 var errorPromptMessages = {
@@ -20,6 +22,14 @@ var errorPromptMessages = {
   jp: [
     "おっと！　ちょっとまちがえたみたいだね。",
     "ここをまちがえているよ:"
+    ],
+  hu: [
+    "Hoppá! Úgy tűnik, valami nem stimmel ott, ahol gépeltél",
+    "Hátha segít, ez lehet a hiba:"
+    ],
+  nl: [
+    "Oeps! Het lijkt erop dat er iets mis is waar je typte",
+    "Misschien helpt dit, de fout is misschien:"
     ]
   };
 
@@ -61,11 +71,37 @@ var errorHintMessages = {
     unexpected: "おもってなかった ところに {0} が はいってるよ。",
     fallback: "{0}ぎょうめが ちょっと へんみたい。みてみてね。",
     cheers: ["やったね、なおせたよ！", "すごい！ うまくいったね！"]
+  },
+  hu: {
+    openers: ["Pszt!", "Hmm…", "Hoppá!", "Várj csak!", "Ó!"],
+    notDefined: "Ezt a szót még nem ismerem: {0}. Pontosan így kell írni?",
+    unclosedString: "A szavaidnak kell még a végére egy {0}, hogy betakarja őket.",
+    missingBefore: "Valami hiányzik közvetlenül ez előtt: {0}. Elszökött egy szám?",
+    parens: "Minden {0} mellé kell egy {1} pajtás, hogy foghassák egymás kezét!",
+    braces: "A kapcsos {0} a barátjára, a {1} jelre vár.",
+    semicolon: "Majdnem! Ne felejtsd el a kis {0} jelet a végén.",
+    unexpected: "Egy {0} besurrant oda, ahol nem számítottam rá.",
+    fallback: "Valami kicsit furcsán fest ebben a sorban: {0}. Megnéznéd?",
+    cheers: ["Hurrá, kijavítottad!", "Juhú! Így már sokkal jobb!", "Sikerült!"]
+  },
+  nl: {
+    openers: ["Psst!", "Hmm…", "Oeps!", "Wacht even!", "Ooh!"],
+    notDefined: "Het woord {0} ken ik nog niet. Heb je het precies goed geschreven?",
+    unclosedString: "Je woorden hebben aan het eind nog een {0} nodig om ze in te stoppen.",
+    missingBefore: "Er mist iets vlak voor de {0}. Is er een getal weggelopen?",
+    parens: "Elke {0} heeft een maatje {1} nodig om elkaars hand vast te houden!",
+    braces: "Een krulhaakje {0} wacht op zijn vriendje {1}.",
+    semicolon: "Bijna! Vergeet het kleine {0} aan het eind niet.",
+    unexpected: "Er is een {0} binnengeslopen waar ik hem niet verwachtte.",
+    fallback: "Op regel {0} ziet iets er een beetje wiebelig uit. Kijk je even?",
+    cheers: ["Joepie, je hebt het gemaakt!", "Hoera! Veel beter!", "Het is je gelukt!"]
   }
 };
 
 var percentCompletedMessage = {
   en: "% completed",
   de: "% fertig",
-  jp: "% かんせい"
+  jp: "% かんせい",
+  hu: "% kész",
+  nl: "% klaar"
 };
