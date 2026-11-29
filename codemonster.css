@@ -54,7 +54,6 @@ i.jp {
 	background: #f5f5f5;
 	box-shadow: 0px 1px 2px #aaa, inset 0px 1px 2px #fff;
 }
-.errorLine {background: #e8f2ff !important;}
 .not-selectable {
     -moz-user-select: none; 
     -ms-user-select: none; 
@@ -140,10 +139,111 @@ progress[value]::-moz-progress-bar {
 	color: orangered;
 	font-weight: bold;
 }
-#code-errors {
+/* Animated monster: the still picture steps aside once the drawing loads */
+#tutor-avatar svg {
 	display: none;
-	font-size: 14px;
-	color: #ff3377;
+	width: 190px;
+	height: 195px;
+}
+#tutor-avatar.animated svg {
+	display: block;
+}
+/* !important: jQuery's fadeTo in changeTutorImage sets an inline display */
+#tutor-avatar.animated img {
+	display: none !important;
+}
+
+/* The monster's little hint bubble when the code has a typo. It floats
+   over the space under the lesson bubble, so nothing on the page moves. */
+#tutor {
+	position: relative;
+}
+#error-hint {
+	display: none;
+	position: absolute;
+	left: 200px;
+	top: 112px;
+	z-index: 3;
+	max-width: 470px;
+	padding: 10px 18px;
+	border-radius: 22px;
+	background: #f1ebff;
+	border: 3px solid #bda6ff;
+	color: #3e2a7a;
+	font-size: 16px;
+	line-height: 1.4;
+	transform-origin: 0 50%;
+	cursor: default;
+}
+#error-hint code {
+	font-family: "Courier New", monospace;
+	font-weight: bold;
+	font-size: 18px;
+	color: #7a3fd6;
+	padding: 0 3px;
+}
+#error-hint i {
+	color: #7a3fd6;
+}
+#error-hint.cheer {
+	background: #e5fbe6;
+	border-color: #7ad885;
+	color: #1d5b26;
+}
+/* Tail pointing back at the monster */
+#error-hint:before, #error-hint:after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	border-style: solid;
+}
+#error-hint:before {
+	left: -17px;
+	margin-top: -11px;
+	border-width: 11px 17px 11px 0;
+	border-color: transparent #bda6ff transparent transparent;
+}
+#error-hint:after {
+	left: -11px;
+	margin-top: -7px;
+	border-width: 7px 11px 7px 0;
+	border-color: transparent #f1ebff transparent transparent;
+}
+#error-hint.cheer:before {
+	border-right-color: #7ad885;
+}
+#error-hint.cheer:after {
+	border-right-color: #e5fbe6;
+}
+@keyframes error-hint-pop {
+	0%   { transform: scale(.3); opacity: 0; }
+	60%  { transform: scale(1.06); opacity: 1; }
+	80%  { transform: scale(.97); }
+	100% { transform: scale(1); }
+}
+@keyframes error-hint-poof {
+	to { transform: scale(.6); opacity: 0; }
+}
+@keyframes error-hint-float {
+	0%, 100% { translate: 0 0; }
+	50% { translate: 0 -3px; }
+}
+#error-hint.show {
+	animation: error-hint-pop .45s ease-out both, error-hint-float 3.2s ease-in-out .5s infinite;
+}
+#error-hint.hide {
+	animation: error-hint-poof .25s ease-in both;
+}
+@media (prefers-reduced-motion: reduce) {
+	#error-hint.show, #error-hint.hide {
+		animation: none;
+	}
+}
+/* Dot next to the line number of the line with the typo */
+.error-dot {
+	color: #9b7bff;
+	font-size: 11px;
+	margin-right: 2px;
 }
 #info-links {
 	display: block;

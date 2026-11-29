@@ -34,58 +34,156 @@ var editorOptions = {
 	onCursorActivity: function() {
 		// Wait for a period of inactivity before updating the graphic.
 		clearTimeout(updatePreviewTimeout);
-		updatePreviewTimeout = setTimeout(updatePreview, previewUpdateDelay);
+		updatePreviewTimeout = setTimeout(function() { updatePreview(true); }, previewUpdateDelay);
 	}
 };
 var editor = 
 	CodeMirror.fromTextArea(document.getElementById('code'), editorOptions);
 
-// Global to keep track if we have reported an error already
-var previousErrorLine = null;
-// Update the preview and the error report (if any)
-function updatePreview() {
+// The animated monster. If its drawing can't be loaded (for example when
+// index.html is opened straight from disk), the still picture stays.
+var monster = null;
+if (window.CodeMonsterAnimator && window.fetch && window.Promise) {
+	monster = CodeMonsterAnimator.mount(document.getElementById('tutor-avatar'), { idle: 'breathing' });
+	monster.ready.then(function() {
+		$('#tutor-avatar').addClass('animated');
+	}, function() {
+		monster.destroy();
+		monster = null;
+	});
+}
+
+// Errors: when the code has a typo, the monster gently points it out in a
+// little bubble of his own, and puts a dot next to the line number.
+var errorHint = $('#error-hint');
+// Line handle of the line with the dot, or null when no hint is showing
+var errorMarkedLine = null;
+var errorHintShowing = false;
+var errorHintHideTimeout;
+
+function escapeHTML(s) {
+	return String(s).replace(/[&<>"]/g, function(ch) {
+		return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch];
+	});
+}
+
+function pickOne(list) {
+	return list[Math.floor(Math.random() * list.length)];
+}
+
+// Turns a JSHint error into something a kid can make sense of
+function errorHintHTML(error) {
+	var hints = errorHintMessages[language];
+	if (!hints || typeof jsHintErrorPrompts !== "undefined") {
+		// Lessons that bring their own (translated) error prompts keep them
+		var errorPrompts = (typeof jsHintErrorPrompts === "undefined") ?
+			errorPromptMessages[language] : jsHintErrorPrompts.slice();
+		return errorPrompts[0] + " <i>" + escapeHTML(error.evidence || "") + "</i><br />" +
+			errorPrompts[1] + " <i>" + escapeHTML(error.reason) + "</i>";
+	}
+	var code = function(s) { return '<code>' + escapeHTML(s) + '</code>'; };
+	var fill = function(template) {
+		var args = Array.prototype.slice.call(arguments, 1);
+		return template.replace(/\{(\d)\}/g, function(m, i) { return args[i]; });
+	};
+	var reason = error.reason || "", m, text;
+	if ((m = reason.match(/'(.+)' is not defined/))) {
+		text = fill(hints.notDefined, code(m[1]));
+	} else if (/Unclosed string/.test(reason)) {
+		text = fill(hints.unclosedString, code('"'));
+	} else if ((m = reason.match(/Expected an identifier and instead saw '(.+?)'/))) {
+		text = fill(hints.missingBefore, code(m[1]));
+	} else if (/Expected '\)'|to match '\('/.test(reason)) {
+		text = fill(hints.parens, code('('), code(')'));
+	} else if (/Expected '\}'|Unmatched '\{'|to match '\{'/.test(reason)) {
+		text = fill(hints.braces, code('{'), code('}'));
+	} else if (/Missing semicolon/.test(reason)) {
+		text = fill(hints.semicolon, code(';'));
+	} else if ((m = reason.match(/Unexpected '(.+?)'/))) {
+		text = fill(hints.unexpected, code(m[1]));
+	} else {
+		text = fill(hints.fallback, error.line);
+	}
+	return '<b>' + pickOne(hints.openers) + '</b> ' + text;
+}
+
+function popInErrorHint(html, cheering) {
+	clearTimeout(errorHintHideTimeout);
+	// Sit under the lesson bubble; a few lessons have a tall one
+	var message = document.getElementById('tutor-message');
+	errorHint.css('top', Math.max(112, message.offsetTop + message.offsetHeight + 6) + 'px');
+	errorHint.html(html).toggleClass('cheer', !!cheering)
+		.removeClass('hide show').show();
+	errorHint[0].offsetWidth;  // Restart the pop animation
+	errorHint.addClass('show');
+}
+
+function popOutErrorHint() {
+	clearTimeout(errorHintHideTimeout);
+	if (!errorHint.hasClass('show')) { return; }
+	errorHint.removeClass('show').addClass('hide');
+	errorHintHideTimeout = setTimeout(function() { errorHint.removeClass('hide').hide(); }, 260);
+}
+
+function showErrorHint(error) {
+	if (errorMarkedLine != null) { editor.clearMarker(errorMarkedLine); }
+	errorMarkedLine = editor.setMarker(error.line - 1, '<span class="error-dot">●</span>%N%');
+	if (errorHintShowing) {
+		errorHint.html(errorHintHTML(error));
+	} else {
+		popInErrorHint(errorHintHTML(error));
+		if (monster) { monster.setIdle('looking'); }
+	}
+	errorHintShowing = true;
+}
+
+// cheer: true when the kid just fixed the typo themselves
+function hideErrorHint(cheer) {
+	if (!errorHintShowing) { return; }
+	errorHintShowing = false;
+	if (errorMarkedLine != null) {
+		editor.clearMarker(errorMarkedLine);
+		errorMarkedLine = null;
+	}
+	if (monster) { monster.setIdle('breathing'); }
+	if (!cheer) {
+		popOutErrorHint();
+		return;
+	}
+	if (monster) { monster.play('bounce'); }
+	popInErrorHint(escapeHTML(pickOne(errorHintMessages[language] ?
+		errorHintMessages[language].cheers : [congratsMessage[language]])), true);
+	errorHintHideTimeout = setTimeout(popOutErrorHint, 1600);
+}
+
+// A tap on the hint makes it wiggle, nothing more
+errorHint.mousedown(function() {
+	if (!errorHint[0].animate) { return; }
+	errorHint[0].animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(-2.5deg)' },
+						  { transform: 'rotate(2.5deg)' }, { transform: 'rotate(0deg)' }],
+						 { duration: 400, iterations: 2, composite: 'add' });
+});
+
+// Update the preview and the error hint (if any).
+// fromTyping: true when this runs because the kid edited the code
+function updatePreview(fromTyping) {
     var code = editor.getValue();
     var okay = JSHINT(code, {'undef': true, browser: true, curly: true, predef: predefForJSHint});
 	if (!okay) {
-		var waitTime = 3000;  // In ms
-		
 		// There is an error, but we don't want to show it right away.  Let's give them
 		// time to keep typing and fix it.  If there is no typing for a few seconds, then
-		// show the error.
-		var errorPrompts;
-		if (typeof jsHintErrorPrompts === "undefined") {
-			errorPrompts = errorPromptMessages[language];
-		} else {
-			// For internationalization, this variable in the lessons JSON file can
-			// override the English version of the prompt
-			errorPrompts = jsHintErrorPrompts.slice();
-		}
-		var errorString = errorPrompts[0] + " <i>";
-		errorString += JSHINT.errors[0].evidence;
-		errorString += "</i><br />" + errorPrompts[1] + " <i>" + JSHINT.errors[0].reason + "</i>";
-		var lineNum = JSHINT.errors[0].line - 1;
-		if (previousErrorLine != null) {
-			// There is an existing error, set wait time much lower so we
-			// update the error string quickly
-			waitTime = 1;
-			if (previousErrorLine != lineNum) {
-				// This fixes an odd case where you have two errors at once,
-				// and one of the errors can end up staying highlighted.
-				editor.setLineClass(previousErrorLine, null, null);
-			}
-		}
+		// show the hint.  If a hint is already showing, update it straight away.
+		var waitTime = errorHintShowing ? 1 : 3000;  // In ms
+		var error = JSHINT.errors[0];
 		clearTimeout(updatePreviewTimeout);
-		updatePreviewTimeout = setTimeout(function() {previousErrorLine = lineNum; $('#code-errors').html(errorString).slideDown(); editor.setLineClass(lineNum, null, "errorLine");},
-										  waitTime);
+		updatePreviewTimeout = setTimeout(function() { showErrorHint(error); }, waitTime);
 		return;
     } else if (additionalSyntaxChecks(code)) {
         // Quietly ignore these errors.  Make we should do more?
         return;
-	} else if (previousErrorLine != null) {
-		$('#code-errors').slideUp();
-		editor.setLineClass(previousErrorLine, null, null);
+	} else if (errorHintShowing) {
+		hideErrorHint(fromTyping === true);
 		editor.refresh();  // Workaround for redraw bug in Win7 Chrome w/ graphics card
-		previousErrorLine = null;
 	}
 	// If there is a check whether the kid should be congratulated, run that check
 	var lesson = lessons[currentLesson];

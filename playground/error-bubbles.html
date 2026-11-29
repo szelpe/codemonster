@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang=en>
+<head>
+<meta charset=utf-8>
+<title>Error Bubble Playground</title>
+<link rel=icon type="image/png" href=../i/favicon.png>
+<link rel=stylesheet href=../thirdparty/codemirror.css>
+<link rel=stylesheet href=../thirdparty/speechbubble.css>
+<style>
+:root {
+  --hint-bg: #fff6cf;
+  --hint-edge: #ffd45c;
+  --hint-ink: #5a4500;
+  --hint-tok: #c25e00;
+}
+.palette-sunny    { --hint-bg: #fff6cf; --hint-edge: #ffd45c; --hint-ink: #5a4500; --hint-tok: #c25e00; }
+.palette-lavender { --hint-bg: #f1ebff; --hint-edge: #bda6ff; --hint-ink: #3e2a7a; --hint-tok: #7a3fd6; }
+.palette-sky      { --hint-bg: #e6f6ff; --hint-edge: #8fd0f5; --hint-ink: #11466b; --hint-tok: #0a74b8; }
+.palette-peach    { --hint-bg: #ffeee3; --hint-edge: #ffb98f; --hint-ink: #6b3214; --hint-tok: #d2541c; }
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
+  background: #fff;
+  color: #222;
+}
+.layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 16px;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* ---------- controls ---------- */
+.controls {
+  width: 300px;
+  flex: none;
+  font-size: 13px;
+  background: #f7f8fa;
+  border: 1px solid #e3e6ea;
+  border-radius: 12px;
+  padding: 14px 16px;
+  position: sticky;
+  top: 16px;
+}
+.controls h1 { font-size: 16px; margin: 0 0 4px; }
+.controls .sub { color: #666; margin: 0 0 12px; font-size: 12px; }
+.controls fieldset { border: 0; padding: 0; margin: 0 0 14px; }
+.controls legend { font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #556; margin-bottom: 6px; }
+.variant { display: block; padding: 6px 8px; border-radius: 8px; cursor: pointer; border: 1px solid transparent; }
+.variant:hover { background: #eef1f5; }
+.variant input { margin-right: 6px; }
+.variant small { display: block; color: #667; margin-left: 22px; line-height: 1.35; }
+.variant:has(input:checked) { background: #fff; border-color: #cfd6df; }
+.row { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip {
+  font: inherit; font-size: 12px;
+  padding: 4px 10px; border-radius: 999px;
+  border: 1px solid #cfd6df; background: #fff; cursor: pointer;
+}
+.chip:hover { background: #eef1f5; }
+.chip.fix { border-color: #7cc98a; color: #1d6b2b; }
+.swatches label { cursor: pointer; }
+.swatches input { position: absolute; opacity: 0; }
+.swatches span {
+  display: inline-block; width: 30px; height: 30px; border-radius: 50%;
+  border: 3px solid var(--hint-edge); background: var(--hint-bg);
+}
+.swatches input:checked + span { outline: 2px solid #333; outline-offset: 2px; }
+.swatches input:focus-visible + span { outline: 2px dashed #333; outline-offset: 2px; }
+select, input[type=range] { width: 100%; font: inherit; }
+.check { display: block; margin: 4px 0; cursor: pointer; }
+
+/* ---------- stage: a copy of the game screen ---------- */
+.stage {
+  width: 810px;
+  flex: none;
+  position: relative;
+}
+#tutor { position: relative; height: 200px; }
+#tutor-avatar {
+  position: absolute; left: 0; top: 0;
+  width: 190px; height: 195px;
+  cursor: pointer;
+}
+#tutor-avatar svg { width: 100%; height: 100%; }
+#tutor-talk {
+  position: absolute; left: 200px; top: 0; width: 600px;
+  font-size: 16px; cursor: pointer;
+}
+#tutor-message { transition: background .4s; }
+
+.editor-row { position: relative; overflow: hidden; height: 302px; }
+.CodeMirror {
+  float: left; width: 400px; height: 300px;
+  border: 1px solid black; font-size: 12px;
+}
+.CodeMirror-scroll { height: 300px; }
+#preview {
+  float: left; width: 400px; height: 302px;
+  border: 1px solid black; border-left: 0;
+}
+.buttons-row { display: flex; justify-content: space-between; margin-top: 6px; }
+.fake-button {
+  font-size: 10px; font-weight: 700; padding: 4px 6px; color: #888;
+  background: linear-gradient(#f5f5f5, #e7e7e7); border-radius: 3px;
+  box-shadow: 0 2px 4px #aaa, inset 0 2px 4px #fff;
+}
+
+/* ---------- shared hint look ---------- */
+.hint {
+  background: var(--hint-bg);
+  color: var(--hint-ink);
+  border: 3px solid var(--hint-edge);
+  font-size: 16px;
+  line-height: 1.4;
+}
+:is(.hint, .as-hint) code, :is(.hint, .as-hint) .tok {
+  font-family: "Courier New", monospace;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--hint-tok);
+  padding: 0 3px;
+}
+:is(.hint, .as-hint) .opener { font-weight: 700; }
+:is(.hint, .as-hint) .details-toggle {
+  display: inline-block; margin-top: 4px;
+  font-size: 12px; opacity: .75; cursor: pointer; text-decoration: underline dotted;
+  background: none; border: 0; padding: 0; color: inherit; font-family: inherit;
+}
+:is(.hint, .as-hint) .details { display: none; font-size: 12px; opacity: .85; margin-top: 2px; }
+:is(.hint, .as-hint) .details.open { display: block; }
+.hint.cheer { --hint-bg: #e5fbe6; --hint-edge: #7ad885; --hint-ink: #1d5b26; }
+
+/* Pop in like a bubble, float gently while it waits */
+@keyframes pop {
+  0%   { transform: scale(.3); opacity: 0; }
+  60%  { transform: scale(1.06); opacity: 1; }
+  80%  { transform: scale(.97); }
+  100% { transform: scale(1); }
+}
+@keyframes poof {
+  to { transform: scale(.6); opacity: 0; }
+}
+@keyframes float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -3px; }
+}
+@keyframes wiggle {
+  0%, 100% { rotate: 0deg; }
+  25% { rotate: -2deg; }
+  75% { rotate: 2deg; }
+}
+.popper { display: none; }
+.popper.show { display: block; animation: pop .45s ease-out both, float 3.2s ease-in-out .5s infinite; }
+.popper.hide { display: block; animation: poof .25s ease-in both; }
+
+/* ---------- A. monster says it in his own bubble ---------- */
+#tutor-message.as-hint {
+  background: var(--hint-bg);
+  color: var(--hint-ink);
+  box-shadow: inset 0 0 0 3px var(--hint-edge);
+}
+#tutor-message.as-hint:before { border-color: transparent var(--hint-edge); }
+#tutor-message.as-cheer {
+  background: #d8f8dc;
+  box-shadow: inset 0 0 0 3px #7ad885;
+}
+#tutor-message.as-cheer:before { border-color: transparent #7ad885; }
+
+/* ---------- B. a second little bubble ---------- */
+#second-bubble {
+  position: absolute; left: 200px; top: 112px;
+  max-width: 470px;
+  padding: 10px 18px;
+  border-radius: 22px;
+  transform-origin: 0 50%;
+  z-index: 3;
+  cursor: pointer;
+}
+#second-bubble:before, #second-bubble:after {
+  content: ""; position: absolute; top: 50%;
+  border-style: solid;
+}
+#second-bubble:before {
+  left: -17px; margin-top: -11px;
+  border-width: 11px 17px 11px 0;
+  border-color: transparent var(--hint-edge) transparent transparent;
+}
+#second-bubble:after {
+  left: -11px; margin-top: -7px;
+  border-width: 7px 11px 7px 0;
+  border-color: transparent var(--hint-bg) transparent transparent;
+}
+
+/* ---------- C. thought cloud ---------- */
+#thought {
+  position: absolute; left: 214px; top: 96px; font-size: 15px;
+  max-width: 470px;
+  padding: 12px 22px;
+  border-radius: 40px / 34px;
+  transform-origin: 0 100%;
+  z-index: 3;
+  cursor: pointer;
+  box-shadow:
+    -8px -6px 0 -3px var(--hint-bg),
+    -8px -6px 0 0 var(--hint-edge);
+}
+#thought .puff {
+  position: absolute; border-radius: 50%;
+  background: var(--hint-bg); border: 3px solid var(--hint-edge);
+}
+#thought .p1 { width: 16px; height: 16px; left: -22px; top: 28px; }
+#thought .p2 { width: 10px; height: 10px; left: -36px; top: 18px; }
+#thought .p3 { width: 6px;  height: 6px;  left: -46px; top: 10px; }
+
+/* ---------- D. sticky note on the line ---------- */
+#sticky {
+  position: absolute; z-index: 4;
+  padding: 6px 12px 6px 12px;
+  border-radius: 14px;
+  font-size: 14px;
+  max-width: 330px;
+  transform-origin: 0 0;
+  box-shadow: 0 3px 10px rgba(0,0,0,.08);
+  cursor: pointer;
+}
+#sticky code { font-size: 15px; }
+#sticky:before {
+  content: ""; position: absolute; left: 16px; top: -12px;
+  border-style: solid; border-width: 0 9px 12px 9px;
+  border-color: transparent transparent var(--hint-edge) transparent;
+}
+/* When there's room, it sits at the end of the line so no code is covered */
+#sticky.side { transform-origin: 0 var(--tail-y, 50%); }
+#sticky.side:before {
+  left: -12px; top: var(--tail-y, 50%); margin-top: -8px;
+  border-width: 8px 12px 8px 0;
+  border-color: transparent var(--hint-edge) transparent transparent;
+}
+
+/* ---------- E. mini monster peeks in ---------- */
+#peek {
+  position: absolute; right: 410px; bottom: 1px;
+  width: 300px; height: 140px;
+  overflow: hidden; pointer-events: none; z-index: 4;
+}
+#peek-monster {
+  position: absolute; right: 4px; bottom: -6px;
+  width: 78px; height: 82px;
+  transform: translateY(110%);
+  transition: transform .55s cubic-bezier(.34,1.56,.64,1);
+}
+#peek.show #peek-monster { transform: translateY(18px); }
+#peek-monster svg { width: 100%; height: 100%; }
+#peek-bubble {
+  position: absolute; right: 80px; bottom: 34px;
+  max-width: 210px;
+  padding: 7px 12px;
+  border-radius: 16px;
+  font-size: 13px;
+  pointer-events: auto;
+  transform-origin: 100% 100%;
+  cursor: pointer;
+}
+#peek-bubble code { font-size: 14px; }
+#peek-bubble:after {
+  content: ""; position: absolute; right: -12px; bottom: 10px;
+  border-style: solid; border-width: 6px 0 6px 12px;
+  border-color: transparent transparent transparent var(--hint-edge);
+}
+
+/* ---------- F. today's version, for comparison ---------- */
+#code-errors { display: none; font-size: 14px; color: #ff3377; }
+#code-errors i { font-weight: bold; }
+
+/* ---------- line marks ---------- */
+.line-soft { background: color-mix(in srgb, var(--hint-bg) 80%, white) !important; }
+.line-legacy { background: #e8f2ff !important; }
+.mark-wavy {
+  text-decoration: underline wavy var(--hint-edge);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.gutter-dot { color: var(--hint-edge) !important; font-weight: 700; }
+
+@media (prefers-reduced-motion: reduce) {
+  .popper.show, .popper.hide { animation: none; }
+  #peek-monster { transition: none; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <div class="stage palette-sunny" id="stage">
+    <div id=tutor>
+      <div id=tutor-avatar title="Code Monster"></div>
+      <div id=tutor-talk>
+        <p class="speech-bubble-green" id=tutor-message></p>
+      </div>
+
+      <div id=second-bubble class="hint popper" role=status aria-live=polite></div>
+      <div id=thought class="hint popper" role=status aria-live=polite></div>
+    </div>
+
+    <div id=code-errors></div>
+
+    <div class="editor-row" id="editor-row">
+      <textarea id=code></textarea>
+      <canvas id=preview width=400 height=302></canvas>
+
+      <div id=sticky class="hint popper" role=status aria-live=polite></div>
+      <div id=peek>
+        <div id=peek-bubble class="hint popper" role=status aria-live=polite></div>
+        <div id=peek-monster></div>
+      </div>
+    </div>
+
+    <div class="buttons-row">
+      <span class="fake-button">RESET</span>
+      <span class="fake-button">BACK</span>
+    </div>
+  </div>
+
+  <form class="controls" id="controls" onsubmit="return false">
+    <h1>Error bubble playground</h1>
+    <p class="sub">Make a typo below, or type in the editor, and wait for the delay.</p>
+
+    <fieldset>
+      <legend>Make a typo</legend>
+      <div class="row" id="typos"></div>
+      <div class="row" style="margin-top:6px"><button type=button class="chip fix" id="fix">Fix it</button></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Where it shows</legend>
+      <label class="variant"><input type=radio name=variant value=speaks checked>Monster says it<small>The green bubble turns into a soft hint, then goes back to the lesson once the code is fixed.</small></label>
+      <label class="variant"><input type=radio name=variant value=second>Second bubble<small>A small new bubble pops out of the monster. The lesson text stays put.</small></label>
+      <label class="variant"><input type=radio name=variant value=thought>Thought cloud<small>The monster "thinks" the hint in a cloud.</small></label>
+      <label class="variant"><input type=radio name=variant value=sticky>Note on the line<small>A small tag hangs under the line with the typo.</small></label>
+      <label class="variant"><input type=radio name=variant value=peek>Mini monster peeks in<small>A tiny monster pops up from the bottom of the editor.</small></label>
+      <label class="variant"><input type=radio name=variant value=legacy>Today's version<small>The pink text that pushes the editor down, for comparison.</small></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Colour</legend>
+      <div class="row swatches">
+        <label class="palette-sunny" title="Sunny"><input type=radio name=palette value=sunny checked><span></span></label>
+        <label class="palette-lavender" title="Lavender"><input type=radio name=palette value=lavender><span></span></label>
+        <label class="palette-sky" title="Sky"><input type=radio name=palette value=sky><span></span></label>
+        <label class="palette-peach" title="Peach"><input type=radio name=palette value=peach><span></span></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Words</legend>
+      <select name=wording>
+        <option value=friendly>Friendly hint only</option>
+        <option value=details selected>Friendly hint + "grown-up details" link</option>
+        <option value=original>Today's wording</option>
+      </select>
+      <label class="check"><input type=checkbox name=opener checked> Start with "Psst!", "Hmm…", "Oopsie!"…</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Marking the line</legend>
+      <select name=linemark>
+        <option value=wavy selected>Wavy underline</option>
+        <option value=soft>Soft highlight</option>
+        <option value=dot>Dot next to the line number</option>
+        <option value=legacy>Today's blue highlight</option>
+        <option value=none>Nothing</option>
+      </select>
+    </fieldset>
+
+    <fieldset>
+      <legend>Monster's reaction</legend>
+      <select name=reaction>
+        <option value=thinking selected>Thinking (dots over his head)</option>
+        <option value=looking>Looking around</option>
+        <option value=fidget>Ear wiggle</option>
+        <option value=none>No reaction</option>
+      </select>
+      <label class="check"><input type=checkbox name=cheer checked> Cheer when it's fixed</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Wait before showing: <span id="delay-out">3.0</span> s</legend>
+      <input type=range name=delay min=0 max=5000 step=250 value=3000>
+    </fieldset>
+  </form>
+</div>
+
+<script src=../thirdparty/codemirror.js></script>
+<script src=../thirdparty/codemirror-javascript.js></script>
+<script src=../thirdparty/jshint.js></script>
+<script src=../codemonster-animator.js></script>
+<script>
+(function () {
+  'use strict';
+
+  var LESSON = "I'm Code Monster! (click on my words to see what's next)";
+  var GOOD_CODE = 'c.fillRect(20, 20, 50, 75);\n';
+  var TYPOS = [
+    { label: 'Missing number', code: 'c.fillRect(20, 20, 50, );\n' },
+    { label: 'Missing )', code: 'c.fillRect(20, 20, 50, 75;\n' },
+    { label: 'Open quote', code: 'c.fillStyle = "blue;\nc.fillRect(20, 20, 50, 75);\n' },
+    { label: 'Misspelled', code: 'c.fillRect(20, 20, 50, 75);\nfilRect(80, 20, 50, 75);\n' },
+    { label: 'Missing }', code: 'for (var i = 0; i < 3; i++) {\n  c.fillRect(20 + i * 60, 20, 50, 75);\n' },
+  ];
+  var OPENERS = ['Psst!', 'Hmm…', 'Oopsie!', 'Wait a sec!', 'Ooh!'];
+
+  var $ = function (s) { return document.querySelector(s); };
+  var form = $('#controls');
+  var stage = $('#stage');
+  var tutorMessage = $('#tutor-message');
+  var opt = {};
+
+  function readOptions() {
+    var fd = new FormData(form);
+    opt = {
+      variant: fd.get('variant'),
+      palette: fd.get('palette'),
+      wording: fd.get('wording'),
+      opener: fd.get('opener') === 'on',
+      linemark: fd.get('linemark'),
+      reaction: fd.get('reaction'),
+      cheer: fd.get('cheer') === 'on',
+      delay: +fd.get('delay'),
+    };
+    $('#delay-out').textContent = (opt.delay / 1000).toFixed(1);
+    stage.className = 'stage palette-' + opt.palette;
+  }
+
+  // ---------- monsters ----------
+  var monster = CodeMonsterAnimator.mount($('#tutor-avatar'), { idle: 'breathing', src: '../i/monster2.svg' });
+  var mini = CodeMonsterAnimator.mount($('#peek-monster'), { idle: 'breathing', src: '../i/monster2.svg' });
+
+  // ---------- editor ----------
+  var editor = CodeMirror.fromTextArea($('#code'), {
+    mode: 'javascript', tabSize: 2, lineNumbers: true, lineWrapping: true,
+    onChange: function () { schedule(); },
+  });
+  editor.setValue(GOOD_CODE);
+  editor.getScrollerElement().addEventListener('scroll', function () { if (shown) placeSticky(); });
+
+  // ---------- friendly words ----------
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]; });
+  }
+  function tok(s) { return '<code>' + esc(s) + '</code>'; }
+
+  function friendly(err) {
+    var r = err.reason || '', m;
+    if ((m = r.match(/'(.+)' is not defined/))) return "I don't know the word " + tok(m[1]) + ' yet. Is it spelled just right?';
+    if (/Unclosed string/.test(r)) return 'Your words need a closing ' + tok('"') + ' to tuck them in.';
+    if ((m = r.match(/Expected an identifier and instead saw '(.+?)'/))) return 'Something is missing right before the ' + tok(m[1]) + '. Did a number wander off?';
+    if (/Expected '\)'/.test(r) || /'\(' .*'\)'|to match '\('/.test(r)) return 'Every ' + tok('(') + ' needs a buddy ' + tok(')') + ' to hold hands with!';
+    if (/Expected '\}'|Unmatched '\{'|to match '\{'/.test(r)) return 'A curly ' + tok('{') + ' is waiting for its friend ' + tok('}') + '.';
+    if (/Missing semicolon/.test(r)) return "Almost! Don't forget the little " + tok(';') + ' at the end.';
+    if ((m = r.match(/Unexpected '(.+?)'/))) return 'A ' + tok(m[1]) + " snuck in where I didn't expect it.";
+    return 'Something looks a little wiggly on line ' + err.line + '. Can you take a peek?';
+  }
+
+  function message(err, compact) {
+    if (opt.wording === 'original') {
+      return 'Oops! Looks like there is a problem where you typed <i>' + esc(err.evidence || '') +
+        '</i><br>If it helps, the error may be: <i>' + esc(err.reason) + '</i>';
+    }
+    var html = '';
+    if (opt.opener) html += '<span class="opener">' + OPENERS[Math.floor(Math.random() * OPENERS.length)] + '</span> ';
+    html += friendly(err);
+    if (opt.wording === 'details' && !compact) {
+      html += '<br><button type=button class="details-toggle">grown-up details</button>' +
+        '<span class="details">Line ' + err.line + ': ' + esc(err.reason) + '</span>';
+    }
+    return html;
+  }
+
+  document.addEventListener('click', function (e) {
+    if (e.target.classList && e.target.classList.contains('details-toggle')) {
+      e.stopPropagation();
+      e.target.nextElementSibling.classList.toggle('open');
+    }
+  }, true);
+
+  // ---------- showing and hiding ----------
+  var timer = null;
+  var shown = null;      // { line, variant } while a hint is on screen
+  var lineMarks = [];
+  var peekHtml = '';
+
+  function popIn(el, html) {
+    el.innerHTML = html;
+    el.classList.remove('hide');
+    el.classList.remove('show');
+    void el.offsetWidth;
+    el.classList.add('show');
+  }
+  function popOut(el) {
+    if (!el.classList.contains('show')) return;
+    el.classList.remove('show');
+    el.classList.add('hide');
+    setTimeout(function () { el.classList.remove('hide'); }, 260);
+  }
+  function nudge(el) {
+    if (!el.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    el.animate([{ rotate: '0deg' }, { rotate: '-2.5deg' }, { rotate: '2.5deg' }, { rotate: '0deg' }], { duration: 400, iterations: 2 });
+  }
+
+  function markLine(err) {
+    var line = err.line - 1;
+    var text = editor.getLine(line) || '';
+    if (opt.linemark === 'soft') { editor.setLineClass(line, null, 'line-soft'); lineMarks.push({ bg: line }); }
+    if (opt.linemark === 'legacy') { editor.setLineClass(line, null, 'line-legacy'); lineMarks.push({ bg: line }); }
+    if (opt.linemark === 'wavy') {
+      var start = text.search(/\S/); if (start < 0) start = 0;
+      lineMarks.push({ mark: editor.markText({ line: line, ch: start }, { line: line, ch: Math.max(text.length, start + 1) }, 'mark-wavy') });
+    }
+    if (opt.linemark === 'dot') { editor.setMarker(line, '● %N%', 'gutter-dot'); lineMarks.push({ marker: line }); }
+  }
+  function clearLineMarks() {
+    lineMarks.forEach(function (m) {
+      if (m.bg != null) editor.setLineClass(m.bg, null, null);
+      if (m.mark) m.mark.clear();
+      if (m.marker != null) editor.clearMarker(m.marker);
+    });
+    lineMarks = [];
+  }
+
+  function placeSticky() {
+    var row = $('#editor-row').getBoundingClientRect();
+    var sticky = $('#sticky');
+    var text = editor.getLine(shown.line) || '';
+    var start = editor.charCoords({ line: shown.line, ch: Math.max(0, text.search(/\S/)) });
+    var end = editor.charCoords({ line: shown.line, ch: text.length });
+    // charCoords is page-relative in CodeMirror 2
+    var ox = row.left + window.scrollX, oy = row.top + window.scrollY;
+    var sideLeft = end.x - ox + 16;
+    var fitsSide = 396 - sideLeft >= 170;
+    sticky.style.maxWidth = fitsSide ? (396 - sideLeft) + 'px' : '';
+    sticky.classList.toggle('side', fitsSide);
+    if (fitsSide) {
+      sticky.style.left = sideLeft + 'px';
+      var mid = (end.y + end.yBot) / 2 - oy;
+      var top = Math.max(4, Math.min(mid - sticky.offsetHeight / 2, 296 - sticky.offsetHeight));
+      sticky.style.top = top + 'px';
+      sticky.style.setProperty('--tail-y', (mid - top) + 'px');
+    } else {
+      sticky.style.left = Math.max(4, start.x - ox - 8) + 'px';
+      sticky.style.top = Math.min(end.yBot - oy + 10, 300 - sticky.offsetHeight - 6) + 'px';
+    }
+  }
+
+  function showHint(err) {
+    var sameSpot = shown && shown.line === err.line - 1 && shown.variant === opt.variant;
+    clearLineMarks();
+    markLine(err);
+    var v = opt.variant;
+    if (!sameSpot) hideHint(true);
+
+    if (v === 'speaks') {
+      tutorMessage.classList.remove('as-cheer');
+      tutorMessage.classList.add('as-hint');
+      tutorMessage.innerHTML = message(err);
+    } else if (v === 'second') {
+      sameSpot ? ($('#second-bubble').innerHTML = message(err)) : popIn($('#second-bubble'), message(err));
+    } else if (v === 'thought') {
+      sameSpot ? ($('#thought').innerHTML = message(err) + puffs()) : popIn($('#thought'), message(err) + puffs());
+    } else if (v === 'sticky') {
+      shown = { line: err.line - 1, variant: v };
+      sameSpot ? ($('#sticky').innerHTML = message(err, true)) : popIn($('#sticky'), message(err, true));
+      placeSticky();
+    } else if (v === 'peek') {
+      $('#peek').classList.add('show');
+      mini.play('looking', { duration: 1.6 });
+      peekHtml = message(err, true);
+      sameSpot ? ($('#peek-bubble').innerHTML = peekHtml) : setTimeout(function () { if (shown) popIn($('#peek-bubble'), peekHtml); }, 300);
+    } else if (v === 'legacy') {
+      var box = $('#code-errors');
+      box.innerHTML = message(err);
+      if (box.style.display !== 'block') slideDown(box);
+    }
+
+    if (!sameSpot && opt.reaction !== 'none' && v !== 'legacy') monster.setIdle(opt.reaction);
+    shown = { line: err.line - 1, variant: v };
+  }
+
+  function puffs() { return '<span class="puff p1"></span><span class="puff p2"></span><span class="puff p3"></span>'; }
+
+  function hideHint(quiet) {
+    if (!shown) return;
+    popOut($('#second-bubble'));
+    popOut($('#thought'));
+    popOut($('#sticky'));
+    popOut($('#peek-bubble'));
+    $('#peek').classList.remove('show');
+    if (shown.variant === 'legacy') slideUp($('#code-errors'));
+    if (shown.variant === 'speaks' && quiet) restoreLesson();
+    monster.setIdle('breathing');
+    if (!quiet) clearLineMarks();
+    shown = null;
+  }
+
+  function restoreLesson() {
+    tutorMessage.classList.remove('as-hint', 'as-cheer');
+    tutorMessage.textContent = LESSON;
+  }
+
+  function cheer(variant) {
+    if (!opt.cheer || variant === 'legacy') return;
+    monster.play('bounce');
+    var yay = ['Yay, you fixed it!', 'Woohoo! Much better!', 'You did it!'][Math.floor(Math.random() * 3)];
+    if (variant === 'speaks') {
+      tutorMessage.classList.remove('as-hint');
+      tutorMessage.classList.add('as-cheer');
+      tutorMessage.textContent = yay;
+      setTimeout(function () { if (!shown) restoreLesson(); }, 1800);
+    } else if (variant === 'peek') {
+      $('#peek').classList.add('show');
+      mini.play('bounce');
+      var pb = $('#peek-bubble');
+      pb.classList.add('cheer'); popIn(pb, yay);
+      setTimeout(function () { if (!shown) { popOut(pb); $('#peek').classList.remove('show'); } setTimeout(function () { pb.classList.remove('cheer'); }, 300); }, 1600);
+    } else {
+      var el = variant === 'second' ? $('#second-bubble') : variant === 'thought' ? $('#thought') : $('#sticky');
+      el.classList.add('cheer'); popIn(el, variant === 'thought' ? yay + puffs() : yay);
+      setTimeout(function () { if (!shown) popOut(el); setTimeout(function () { el.classList.remove('cheer'); }, 300); }, 1600);
+    }
+  }
+
+  // jQuery-like slide for "today's version", so it pushes the page the same way
+  function slideDown(el) {
+    el.style.display = 'block'; el.style.overflow = 'hidden';
+    var h = el.scrollHeight; el.style.height = '0px';
+    el.animate([{ height: '0px' }, { height: h + 'px' }], { duration: 400 }).onfinish = function () { el.style.height = ''; el.style.overflow = ''; };
+  }
+  function slideUp(el) {
+    var h = el.offsetHeight; el.style.overflow = 'hidden';
+    el.animate([{ height: h + 'px' }, { height: '0px' }], { duration: 400 }).onfinish = function () { el.style.display = 'none'; el.style.overflow = ''; };
+  }
+
+  // ---------- the check loop, like codemonster.js ----------
+  function schedule() {
+    clearTimeout(timer);
+    timer = setTimeout(check, 300);
+  }
+
+  function check() {
+    var code = editor.getValue();
+    var ok = JSHINT(code, { undef: true, browser: true, curly: true, predef: ['c'] });
+    if (!ok) {
+      var err = JSHINT.errors[0];
+      // Already showing: update right away. Otherwise give them time to keep typing.
+      var wait = shown ? 0 : Math.max(0, opt.delay - 300);
+      clearTimeout(timer);
+      timer = setTimeout(function () { showHint(err); }, wait);
+      return;
+    }
+    if (shown) {
+      var v = shown.variant;
+      hideHint(false);
+      if (v === 'speaks' && !opt.cheer) restoreLesson();
+      cheer(v);
+    }
+    draw(code);
+  }
+
+  function draw(code) {
+    var canvas = $('#preview');
+    var c = canvas.getContext('2d');
+    c.save();
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.clearRect(0, 0, canvas.width, canvas.height);
+    try { new Function('c', code)(c); } catch (e) { /* runtime errors are out of scope here */ }
+    c.restore();
+  }
+
+  // ---------- wiring ----------
+  TYPOS.forEach(function (t) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = t.label;
+    b.onclick = function () { editor.setValue(t.code); editor.focus(); };
+    $('#typos').appendChild(b);
+  });
+  $('#fix').onclick = function () { editor.setValue(GOOD_CODE); };
+
+  form.addEventListener('change', function (e) {
+    var before = opt.variant;
+    readOptions();
+    // Re-show the current hint in the new style straight away
+    if (shown) {
+      var v = shown.variant;
+      hideHint(true);
+      if (v === 'speaks') restoreLesson();
+      clearLineMarks();
+      var code = editor.getValue();
+      if (!JSHINT(code, { undef: true, browser: true, curly: true, predef: ['c'] })) {
+        var err = JSHINT.errors[0];
+        clearTimeout(timer);
+        timer = setTimeout(function () { showHint(err); }, before !== opt.variant ? 280 : 0);
+      }
+    }
+  });
+  form.addEventListener('input', function (e) { if (e.target.name === 'delay') readOptions(); });
+
+  ['#second-bubble', '#thought', '#sticky', '#peek-bubble'].forEach(function (s) {
+    $(s).addEventListener('click', function () { nudge($(s)); });
+  });
+
+  readOptions();
+  restoreLesson();
+  draw(GOOD_CODE);
+})();
+</script>
+</body>
+</html>
