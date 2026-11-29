@@ -7,7 +7,6 @@
 	<link rel="shortcut icon" href=i/favicon.ico>
 
     <link rel=stylesheet href=thirdparty/codemirror.css>
-    <link rel=stylesheet href=thirdparty/speechbubble.css>
 	<link rel=stylesheet href=codemonster.css>
 
 	<meta property="og:title" content="Code Monster from Crunchzilla" />
@@ -47,9 +46,15 @@
 	<div class=not-selectable unselectable=on id=tutor>
 	  <div id=tutor-avatar unselectable=on><img id=tutor-img unselectable=on src=i/tutor0.png /></div>
 	  <div id=tutor-talk unselectable=on>
-				<p class="speech-bubble-green" unselectable=on id=tutor-message> </p>
+		<div class="bubble lesson" id=tutor-bubble unselectable=on>
+		  <p unselectable=on id=tutor-message> </p>
+		  <svg class=tail viewBox="0 0 60 40" aria-hidden=true><path d="M10 0 C12 14 8 22 0 30 C14 28 26 18 34 0"/></svg>
+		</div>
 	  </div>
-	  <div id=error-hint class=not-selectable unselectable=on role=status aria-live=polite></div>
+	  <div id=error-hint class="bubble hint not-selectable" unselectable=on role=status aria-live=polite>
+		<div id=error-hint-text></div>
+		<svg class=tail viewBox="0 0 30 40" aria-hidden=true><path d="M30 8 C20 10 12 8 2 2 C8 14 16 26 30 30"/></svg>
+	  </div>
 	</div>
 
 

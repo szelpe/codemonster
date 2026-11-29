@@ -128,16 +128,6 @@ progress[value]::-moz-progress-bar {
 	width: 600px;
 	float: left;
 	cursor: pointer;
-	font-size: 16px;
-}
-.tutor-code {
-	font-family: monospace;
-	cursor: pointer;
-	font-size: 18px;
-	margin: 0 2px;
-	padding: 0 2px;
-	color: orangered;
-	font-weight: bold;
 }
 /* Animated monster: the still picture steps aside once the drawing loads */
 #tutor-avatar svg {
@@ -153,89 +143,174 @@ progress[value]::-moz-progress-bar {
 	display: none !important;
 }
 
-/* The monster's little hint bubble when the code has a typo. It floats
-   over the space under the lesson bubble, so nothing on the page moves. */
+/* ---------- Speech bubbles ----------
+   The lesson bubble, the typo hint and the "you fixed it" cheer share one
+   look: soft gradient, rounded, a thin edge, a small curved tail towards
+   the monster, and a gentle float. Fonts are bundled in fonts/ so Code
+   Monster still works offline. */
+@font-face {
+	font-family: "Nunito";
+	src: url(fonts/nunito-latin.woff2) format("woff2");
+	font-weight: 200 1000;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Source Code Pro";
+	src: url(fonts/source-code-pro-latin-700.woff2) format("woff2");
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
 #tutor {
 	position: relative;
 }
+.bubble {
+	position: relative;
+	padding: 12px 19px;
+	border-radius: 22px;
+	border: 2px solid;
+	font-family: "Nunito", Arial, sans-serif;
+	font-size: 17px;
+	font-weight: 600;
+	line-height: 1.45;
+	filter: drop-shadow(0 4px 10px rgba(30, 40, 60, .10));
+}
+.bubble p {
+	margin: 0;
+}
+.bubble b {
+	font-weight: 800;
+}
+.bubble.lesson {
+	background: #caedce;
+	background: linear-gradient(#e7f7e9, #caedce);
+	border-color: #26a14b;
+	color: #213c25;
+}
+.bubble.hint {
+	background: #dfd9ff;
+	background: linear-gradient(#f0eeff, #dfd9ff);
+	border-color: #8267d7;
+	color: #322d4b;
+}
+/* Listed after .hint so the cheer wins when the hint bubble turns into it */
+.bubble.cheer {
+	background: #caedce;
+	background: linear-gradient(#e7f7e9, #caedce);
+	border-color: #26a14b;
+	color: #213c25;
+}
+
+/* Tails overlap the bubble's edge by a pixel so the join is hidden. Each
+   path is left open where it meets the bubble, so the stroke only draws
+   the outside of the tail. */
+.bubble .tail {
+	position: absolute;
+	overflow: visible;
+	pointer-events: none;
+}
+.bubble .tail path {
+	stroke-width: 2px;
+	stroke-linejoin: round;
+	stroke-linecap: round;
+}
+.bubble.lesson .tail {
+	left: 36px;
+	top: 100%;
+	width: 60px;
+	height: 40px;
+	margin-top: -3px;
+}
+.bubble.lesson .tail path {
+	fill: #caedce;
+	stroke: #26a14b;
+}
+#error-hint .tail {
+	right: 100%;
+	top: 50%;
+	width: 30px;
+	height: 40px;
+	margin-top: -20px;
+	margin-right: -3px;
+}
+.bubble.hint .tail path {
+	fill: #e7e3ff;
+	stroke: #8267d7;
+}
+.bubble.cheer .tail path {
+	fill: #d9f2dc;
+	stroke: #26a14b;
+}
+
+/* Code words in the bubbles: little chips in the bubble's colour */
+.tutor-code, .bubble code {
+	display: inline-block;
+	min-width: 1.6em;
+	margin: 0 3px;
+	padding: 0 .4em;
+	border-radius: .5em;
+	font-family: "Source Code Pro", "Courier New", monospace;
+	font-size: .95em;
+	font-weight: 700;
+	line-height: 1.35;
+	text-align: center;
+	white-space: nowrap;
+	cursor: pointer;
+	color: #1a7a37;
+	background: #e3f6e5;
+	box-shadow: inset 0 0 0 1.5px #afe4b6;
+}
+.bubble.hint code {
+	cursor: default;
+	color: #624da4;
+	background: #eeebff;
+	box-shadow: inset 0 0 0 1.5px #cfc5ff;
+}
+.bubble.hint i {
+	color: #624da4;
+}
+
+/* The typo hint (and cheer) floats in the space under the lesson bubble,
+   so nothing on the page moves when it appears. */
 #error-hint {
 	display: none;
 	position: absolute;
-	left: 200px;
+	left: 212px;
 	top: 112px;
 	z-index: 3;
 	max-width: 470px;
-	padding: 10px 18px;
-	border-radius: 22px;
-	background: #f1ebff;
-	border: 3px solid #bda6ff;
-	color: #3e2a7a;
-	font-size: 16px;
-	line-height: 1.4;
-	transform-origin: 0 50%;
+	transform-origin: 0 60%;
 	cursor: default;
 }
-#error-hint code {
-	font-family: "Courier New", monospace;
-	font-weight: bold;
-	font-size: 18px;
-	color: #7a3fd6;
-	padding: 0 3px;
-}
-#error-hint i {
-	color: #7a3fd6;
-}
-#error-hint.cheer {
-	background: #e5fbe6;
-	border-color: #7ad885;
-	color: #1d5b26;
-}
-/* Tail pointing back at the monster */
-#error-hint:before, #error-hint:after {
-	content: "";
-	position: absolute;
-	top: 50%;
-	border-style: solid;
-}
-#error-hint:before {
-	left: -17px;
-	margin-top: -11px;
-	border-width: 11px 17px 11px 0;
-	border-color: transparent #bda6ff transparent transparent;
-}
-#error-hint:after {
-	left: -11px;
-	margin-top: -7px;
-	border-width: 7px 11px 7px 0;
-	border-color: transparent #f1ebff transparent transparent;
-}
-#error-hint.cheer:before {
-	border-right-color: #7ad885;
-}
-#error-hint.cheer:after {
-	border-right-color: #e5fbe6;
-}
-@keyframes error-hint-pop {
+
+@keyframes bubble-pop {
 	0%   { transform: scale(.3); opacity: 0; }
 	60%  { transform: scale(1.06); opacity: 1; }
 	80%  { transform: scale(.97); }
 	100% { transform: scale(1); }
 }
-@keyframes error-hint-poof {
+@keyframes bubble-poof {
 	to { transform: scale(.6); opacity: 0; }
 }
-@keyframes error-hint-float {
+@keyframes bubble-float {
 	0%, 100% { translate: 0 0; }
 	50% { translate: 0 -3px; }
 }
+/* The lesson bubble pops in once when the page opens, then floats out of
+   step with the hint so they don't bob together */
+#tutor-bubble {
+	transform-origin: 40px 100%;
+	animation: bubble-pop .45s ease-out both, bubble-float 3.2s ease-in-out 1.3s infinite;
+}
 #error-hint.show {
-	animation: error-hint-pop .45s ease-out both, error-hint-float 3.2s ease-in-out .5s infinite;
+	animation: bubble-pop .45s ease-out both, bubble-float 3.2s ease-in-out .5s infinite;
 }
 #error-hint.hide {
-	animation: error-hint-poof .25s ease-in both;
+	animation: bubble-poof .25s ease-in both;
 }
 @media (prefers-reduced-motion: reduce) {
-	#error-hint.show, #error-hint.hide {
+	#tutor-bubble, #error-hint.show, #error-hint.hide {
 		animation: none;
 	}
 }

@@ -56,6 +56,7 @@ if (window.CodeMonsterAnimator && window.fetch && window.Promise) {
 // Errors: when the code has a typo, the monster gently points it out in a
 // little bubble of his own, and puts a dot next to the line number.
 var errorHint = $('#error-hint');
+var errorHintText = $('#error-hint-text');
 // Line handle of the line with the dot, or null when no hint is showing
 var errorMarkedLine = null;
 var errorHintShowing = false;
@@ -109,11 +110,11 @@ function errorHintHTML(error) {
 
 function popInErrorHint(html, cheering) {
 	clearTimeout(errorHintHideTimeout);
-	// Sit under the lesson bubble; a few lessons have a tall one
-	var message = document.getElementById('tutor-message');
-	errorHint.css('top', Math.max(112, message.offsetTop + message.offsetHeight + 6) + 'px');
-	errorHint.html(html).toggleClass('cheer', !!cheering)
-		.removeClass('hide show').show();
+	// Sit under the lesson bubble and its tail; a few lessons have a tall one
+	var lesson = document.getElementById('tutor-bubble');
+	errorHint.css('top', Math.max(112, lesson.offsetTop + lesson.offsetHeight + 20) + 'px');
+	errorHintText.html(html);
+	errorHint.toggleClass('cheer', !!cheering).removeClass('hide show').show();
 	errorHint[0].offsetWidth;  // Restart the pop animation
 	errorHint.addClass('show');
 }
@@ -129,7 +130,7 @@ function showErrorHint(error) {
 	if (errorMarkedLine != null) { editor.clearMarker(errorMarkedLine); }
 	errorMarkedLine = editor.setMarker(error.line - 1, '<span class="error-dot">●</span>%N%');
 	if (errorHintShowing) {
-		errorHint.html(errorHintHTML(error));
+		errorHintText.html(errorHintHTML(error));
 	} else {
 		popInErrorHint(errorHintHTML(error));
 		if (monster) { monster.setIdle('looking'); }
