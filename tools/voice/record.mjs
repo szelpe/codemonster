@@ -82,6 +82,11 @@ function linesFor(lang) {
 		line.text = voice.speakable(line.html, lang);
 		line.id = voice.clipId(line.text);
 	}
+	// The line the kid heard just before, for voices that use it as
+	// context (it isn't spoken, it helps the start of the line sound right)
+	all.forEach((line, i) => {
+		if (line.lesson > 0 && all[i - 1] && all[i - 1].lesson === line.lesson - 1) { line.previous = all[i - 1].text; }
+	});
 	return all.filter((l) => l.text);
 }
 const dirFor = (lang) => path.join(root, 'audio', lang);
@@ -166,6 +171,7 @@ async function elevenlabs(line, v) {
 				model_id: v.model,
 				language_code: LANG_CODE[line.lang],
 				voice_settings: v.settings,
+				previous_text: v.previousText && line.previous ? line.previous : undefined,
 			}),
 		});
 		if (res.ok) { return Buffer.from(await res.arrayBuffer()); }

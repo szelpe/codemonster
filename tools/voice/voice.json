@@ -11,13 +11,15 @@
       "provider": "elevenlabs",
       "model": "eleven_v4",
       "voice": "e2EroTPmffXPc9Pf0VyN",
-      "settings": { "stability": 0.45, "similarity_boost": 0.75, "style": 0.3, "speed": 0.9 }
+      "settings": { "stability": 0.45, "similarity_boost": 0.75, "style": 0.3, "speed": 0.9 },
+      "previousText": true
     },
     "nl": {
       "provider": "elevenlabs",
       "model": "eleven_v4",
       "voice": "e2EroTPmffXPc9Pf0VyN",
-      "settings": { "stability": 0.45, "similarity_boost": 0.75, "style": 0.3, "speed": 0.9 }
+      "settings": { "stability": 0.45, "similarity_boost": 0.75, "style": 0.3, "speed": 0.9 },
+      "previousText": true
     }
   },
   "bitrate": "24k",
