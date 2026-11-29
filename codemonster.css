@@ -350,7 +350,7 @@ progress[value]::-moz-progress-bar {
 /* Turns the monster's voice on and off, next to the language flags */
 #sound-toggle {
 	position: absolute;
-	right: 112px;
+	right: 172px;
 	margin-top: -6px;
 	width: 26px;
 	height: 26px;
@@ -540,6 +540,30 @@ progress[value]::-moz-progress-bar {
 	width: 22px;
 	height: 13px;
     background: radial-gradient(circle at 50% 50%, red 0%,  red 30%, white 30%, white 100%);
+}
+.hu-flag-holder, .nl-flag-holder {
+	position: absolute;
+	width: 22px;
+	height: 13px;
+	border: 1px solid #ccc;
+	cursor: pointer;
+}
+.hu-flag-holder {
+	right: 110px;
+}
+.nl-flag-holder {
+	right: 140px;
+}
+.hu-flag, .nl-flag {
+	display: block;
+	width: 22px;
+	height: 13px;
+}
+.hu-flag {
+	background: linear-gradient(#ce2939 0, #ce2939 33.4%, white 33.4%, white 66.6%, #477050 66.6%);
+}
+.nl-flag {
+	background: linear-gradient(#ae1c28 0, #ae1c28 33.4%, white 33.4%, white 66.6%, #21468b 66.6%);
 }
 
 .comment {
