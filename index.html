@@ -95,9 +95,12 @@
 		<span class="button not-selectable" title="Go back one lesson" style="margin-right:10px;" unselectable=on id=back-button>BACK</span>
       </div>
 	</div>
-	<div class=not-selectable unselectable=on style="overflow: hidden; width: 100%; line-height: 10px;">
-	  <div style="text-align: center;">
-		<progress id=lesson-progress max=100 value=0 title="0% completed"></progress>
+	<div class=not-selectable unselectable=on id=lesson-progress-row>
+	  <div id=lesson-progress role=progressbar aria-valuemin=1 aria-valuemax=1 aria-valuenow=1>
+		<div class=progress-label><span></span></div>
+		<div class=progress-fill>
+		  <div class=progress-label><span></span></div>
+		</div>
 	  </div>
 	</div>
 	<div id=info-links class=not-selectable unselectable=on>

@@ -530,7 +530,9 @@ function initLesson() {
 		CodeMonsterVoice.preload(language, nextOne.message[language]);
 	}
 	if (lesson.lessonSection != null) {
-		changeLessonSection(lesson.lessonSection);
+		// Section names are { en: ..., de: ... } since the lessons were translated
+		var section = lesson.lessonSection;
+		changeLessonSection(typeof section === 'string' ? section : (section[language] || section.en));
 	}
 	if (lesson.tutorImage != null) {
 		changeTutorImage(tutorImages[lesson.tutorImage - 1]);
@@ -549,10 +551,33 @@ function initLesson() {
 		// Save progress
 		window.localStorage.codeMonsterCurrentLesson = currentLesson;
 	}
-	// Update progress bar display
-	var percent = Math.floor((currentLesson + 1) * 100 / lessons.length);
-	$('#lesson-progress').attr('value', percent);
-	$('#lesson-progress').attr('title', percent + percentCompletedMessage[language]);
+	updateLessonProgress();
+}
+
+// The progress pill under the editor: "12 / 357 · 3%" in the middle, drawn
+// once on the grey track and once in white on the green fill, so the label
+// reads well whichever part it sits on.
+var shownProgressLesson = null;
+function updateLessonProgress() {
+	var number = currentLesson + 1;
+	var percent = Math.floor(number * 100 / lessons.length);
+	var label = number + ' / ' + lessons.length + ' · ' + percent + '%';
+	var progress = $('#lesson-progress');
+	progress.find('.progress-label span').text(label);
+	progress.find('.progress-fill').css('width', (number * 100 / lessons.length) + '%');
+	progress.attr({
+		'title': percent + percentCompletedMessage[language],
+		'aria-valuemax': lessons.length,
+		'aria-valuenow': number,
+		'aria-valuetext': label
+	});
+	// A soft glow when the kid moves forward
+	if (shownProgressLesson != null && currentLesson > shownProgressLesson) {
+		progress.removeClass('grew');
+		progress[0].offsetWidth;  // Restart the glow
+		progress.addClass('grew');
+	}
+	shownProgressLesson = currentLesson;
 }
 
 // Clicking on the monster or his speech advances to the next lesson

@@ -62,52 +62,86 @@ i.jp {
     -o-user-select: none;
 	user-select: none;
 }
-progress[value] {
-  /* Reset the default appearance */
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
-  border: none;
-
-  width: 150px;
-  height: 8px;
-  color: green;
-}
-progress[value]::-webkit-progress-bar {
-  background-color: #eee;
-  border-radius: 2px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25) inset;
-}
-progress[value]::-webkit-progress-value {
-  background-image:
-       -webkit-linear-gradient(-35deg, 
-	                           transparent 33%, rgba(0, 0, 0, .1) 33%, 
-	                           rgba(0,0, 0, .1) 66%, transparent 66%),
-	   -webkit-linear-gradient(top, 
-	                           rgba(255, 255, 255, .25), 
-	                           rgba(0, 0, 0, .25)),
-	   -webkit-linear-gradient(left, #3a3, #5c5);
-
-  border-radius: 2px; 
-  background-size: 20px 10px, 100% 100%, 100% 100%;
-}
-progress[value]::-moz-progress-bar {
-  background-image:
-       -moz-linear-gradient(125deg, 
-	                           transparent 33%, rgba(0, 0, 0, .1) 33%, 
-	                           rgba(0,0, 0, .1) 66%, transparent 66%),
-	   -moz-linear-gradient(top, 
-	                           rgba(255, 255, 255, .25), 
-	                           rgba(0, 0, 0, .25)),
-	   -moz-linear-gradient(left, #3a3, #5c5);
-
-  border-radius: 2px; 
-  background-size: 20px 10px, 100% 100%, 100% 100%;
-}
+/* The lesson section's name, between RESET and BACK */
 #lesson-section {
-	font-size: 12px;
-	color: #777;
+	font-family: "Nunito", Arial, sans-serif;
+	font-size: 13px;
 	font-weight: 700;
+	color: #557a5c;
+}
+
+/* Lesson progress: a soft green pill with "12 / 357 · 3%" in the middle.
+   The label is drawn twice, dark on the track and white on the fill (clipped
+   to it), so it reads well wherever the fill ends. */
+#lesson-progress-row {
+	padding: 6px 0 2px;
+	text-align: center;
+}
+#lesson-progress {
+	position: relative;
+	display: inline-block;
+	width: 360px;
+	height: 22px;
+	border-radius: 999px;
+	overflow: hidden;
+	vertical-align: top;
+	font-family: "Nunito", Arial, sans-serif;
+	background: #e4ece6;
+	background: linear-gradient(#f2f6f3, #e4ece6);
+	box-shadow: inset 0 0 0 2px #cfe0d3, inset 0 2px 3px rgba(0, 40, 10, .08);
+}
+#lesson-progress .progress-fill {
+	position: absolute;
+	left: 0;
+	top: 0;
+	bottom: 0;
+	width: 0;
+	overflow: hidden;
+	border-radius: inherit;
+	background: #26a14b;
+	background: linear-gradient(#3acb63, #26a14b);
+	box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .08), inset 0 2px 0 rgba(255, 255, 255, .25);
+	transition: width .6s cubic-bezier(.3, .9, .3, 1.1);
+}
+#lesson-progress .progress-label {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 360px;
+	height: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 15px;
+	font-weight: 800;
+	letter-spacing: .01em;
+	white-space: nowrap;
+	color: #213c25;
+}
+/* Centre the letters themselves (capital height to baseline), not the line
+   box, so the text sits in the vertical middle of the pill */
+#lesson-progress .progress-label span {
+	line-height: 1;
+	text-box: trim-both cap alphabetic;
+}
+#lesson-progress .progress-fill .progress-label {
+	color: #fff;
+	text-shadow: 0 1px 1px rgba(0, 60, 20, .25);
+}
+@keyframes progress-glow {
+	0% { box-shadow: 0 0 0 0 rgba(47, 191, 90, .45), inset 0 0 0 2px #cfe0d3; }
+	100% { box-shadow: 0 0 0 10px rgba(47, 191, 90, 0), inset 0 0 0 2px #cfe0d3; }
+}
+#lesson-progress.grew {
+	animation: progress-glow .7s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+	#lesson-progress .progress-fill {
+		transition: none;
+	}
+	#lesson-progress.grew {
+		animation: none;
+	}
 }
 #lesson-number {
 	font-size: 10px;

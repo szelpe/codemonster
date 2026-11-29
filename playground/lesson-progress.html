@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang=en>
+<head>
+<meta charset=utf-8>
+<title>Lesson Progress Playground</title>
+<link rel=icon type="image/png" href=../i/favicon.png>
+<style>
+@font-face {
+  font-family: "Nunito";
+  src: url(../fonts/nunito-latin.woff2) format("woff2");
+  font-weight: 200 1000;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; line-height: 1.5; color: #222; background: #fff; }
+.layout { display: flex; flex-wrap: wrap; gap: 24px; padding: 16px; justify-content: center; align-items: flex-start; }
+
+/* ---------- controls ---------- */
+.controls {
+  width: 310px; flex: none; font-size: 13px;
+  background: #f7f8fa; border: 1px solid #e3e6ea; border-radius: 12px; padding: 14px 16px;
+  position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto;
+}
+.controls h1 { font-size: 16px; margin: 0 0 4px; }
+.controls .sub { color: #666; margin: 0 0 12px; font-size: 12px; }
+.controls fieldset { border: 0; padding: 0; margin: 0 0 14px; }
+.controls legend { font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #556; margin-bottom: 6px; }
+.field { display: grid; grid-template-columns: 84px 1fr 52px; gap: 6px; align-items: center; margin: 4px 0; }
+.field.wide { grid-template-columns: 84px 1fr; }
+.field output { color: #556; text-align: right; font-variant-numeric: tabular-nums; }
+.field select, .field input[type=range] { width: 100%; font: inherit; }
+.check { display: block; margin: 4px 0; cursor: pointer; }
+.row { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { font: inherit; font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid #cfd6df; background: #fff; cursor: pointer; }
+.chip:hover { background: #eef1f5; }
+.variant { display: block; padding: 6px 8px; border-radius: 8px; cursor: pointer; border: 1px solid transparent; }
+.variant:hover { background: #eef1f5; }
+.variant:has(input:checked) { background: #fff; border-color: #cfd6df; }
+.variant small { display: block; color: #667; margin-left: 22px; line-height: 1.35; }
+#picks { width: 100%; height: 90px; font: 11px/1.4 Consolas, monospace; border: 1px solid #cfd6df; border-radius: 8px; padding: 6px; resize: vertical; }
+
+/* ---------- the bottom of the game screen ---------- */
+.stages { width: 810px; flex: none; }
+.stage-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #889; margin: 0 0 6px; }
+.stage { margin-bottom: 34px; }
+.editor-stub {
+  height: 40px; border: 1px solid #000; border-top: 0;
+  background: linear-gradient(90deg, #f7f7f7 0 29px, #ddd 29px 30px, #fff 30px 400px, #000 400px 401px, #fff 401px);
+}
+.button-row { display: flex; align-items: center; justify-content: space-between; margin-top: 6px; min-height: 22px; }
+.button {
+  font-size: 10px; line-height: 1; font-weight: 700; padding: 4px 6px; color: #888;
+  background: linear-gradient(#f5f5f5, #e7e7e7); border-radius: 3px;
+  box-shadow: 0 2px 4px #aaa, inset 0 2px 4px #fff; cursor: pointer; user-select: none;
+}
+.button.back { margin-right: 10px; }
+.info-links { font-family: Arial, sans-serif; text-align: center; margin: 14px; font-size: 11px; color: #888; }
+
+/* Today's version, copied from codemonster.css */
+.today .section-name { font-size: 12px; color: #777; font-weight: 700; }
+.today .bar-row { text-align: center; line-height: 10px; }
+.today progress {
+  -webkit-appearance: none; appearance: none; border: none; width: 150px; height: 8px;
+}
+.today progress::-webkit-progress-bar { background-color: #eee; border-radius: 2px; box-shadow: 0 2px 5px rgba(0,0,0,.25) inset; }
+.today progress::-webkit-progress-value {
+  background-image:
+    linear-gradient(-35deg, transparent 33%, rgba(0,0,0,.1) 33%, rgba(0,0,0,.1) 66%, transparent 66%),
+    linear-gradient(to bottom, rgba(255,255,255,.25), rgba(0,0,0,.25)),
+    linear-gradient(to right, #3a3, #5c5);
+  border-radius: 2px; background-size: 20px 10px, 100% 100%, 100% 100%;
+}
+.today progress::-moz-progress-bar { background: linear-gradient(to right, #3a3, #5c5); }
+
+/* ---------- the new progress bar ---------- */
+.modern {
+  --w: 360px;
+  --h: 22px;
+  --green: #26a14b;
+  --green-2: #2fbf5a;
+  --green-soft: #caedce;
+  --green-pale: #e7f7e9;
+  --ink: #213c25;
+  font-family: "Nunito", Arial, sans-serif;
+}
+.modern .section-name {
+  font-family: "Nunito", Arial, sans-serif; font-size: 13px; font-weight: 700; color: #557a5c;
+  transition: opacity .25s;
+}
+.modern .bar-row { display: flex; justify-content: center; margin-top: 8px; }
+.progress {
+  position: relative;
+  width: var(--w);
+  height: var(--h);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress .fill {
+  position: absolute; left: 0; top: 0; bottom: 0;
+  width: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  transition: width .6s cubic-bezier(.3, .9, .3, 1.1);
+}
+/* The label is drawn twice: dark on the track and white on the fill, clipped
+   to the fill, so it stays readable whichever part it sits on. */
+.progress .label {
+  position: absolute; left: 0; top: 0; width: var(--w); height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: calc(var(--h) * .55 + 3px);
+  font-weight: 800;
+  white-space: nowrap;
+  letter-spacing: .01em;
+  pointer-events: none;
+}
+/* Centre the letters themselves, not the line box: trim the text box to the
+   capital height and baseline so it sits in the vertical middle of the pill */
+.progress .label span {
+  line-height: 1;
+  text-box: trim-both cap alphabetic;
+}
+.progress .label.under { color: var(--ink); }
+.progress .fill .label { color: #fff; text-shadow: 0 1px 1px rgba(0, 60, 20, .25); }
+.progress.small .label { display: none; }
+.progress .ticks { position: absolute; inset: 0; pointer-events: none; }
+.progress .tick { position: absolute; top: 25%; bottom: 25%; width: 1.5px; border-radius: 1px; background: rgba(33, 60, 37, .09); }
+.progress .fill .tick { background: rgba(255, 255, 255, .45); }
+.progress .here { position: absolute; top: 0; bottom: 0; background: rgba(255, 255, 255, .55); pointer-events: none; transition: left .6s, width .6s; }
+
+/* Style: soft pill, like the lesson bubble */
+.v-pill .progress {
+  background: linear-gradient(#f2f6f3, #e4ece6);
+  box-shadow: inset 0 0 0 2px #cfe0d3, inset 0 2px 3px rgba(0, 40, 10, .08);
+}
+.v-pill .progress .fill {
+  background: linear-gradient(#3acb63, #26a14b);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .08), inset 0 2px 0 rgba(255, 255, 255, .25);
+}
+
+/* Style: bubble outline, the same edge and gradient as the speech bubbles */
+.v-bubble .progress {
+  background: #fff;
+  box-shadow: inset 0 0 0 2px var(--green);
+  filter: drop-shadow(0 3px 6px rgba(30, 40, 60, .10));
+}
+.v-bubble .progress .fill { background: linear-gradient(var(--green-pale), var(--green-soft)); box-shadow: inset 0 0 0 2px var(--green); }
+.v-bubble .progress .fill .label { color: var(--ink); text-shadow: none; }
+
+/* Style: candy stripes that drift slowly, a modern take on today's stripes */
+@keyframes stripes { to { background-position: 28px 0, 0 0; } }
+.v-candy .progress { background: #edf1ee; box-shadow: inset 0 2px 4px rgba(0, 40, 10, .12); }
+.v-candy .progress .fill {
+  background:
+    repeating-linear-gradient(-45deg, rgba(255,255,255,.22) 0 7px, transparent 7px 14px),
+    linear-gradient(#3acb63, #23974a);
+  background-size: 28px 100%, 100% 100%;
+  animation: stripes 1.6s linear infinite;
+}
+
+/* Section ticks show where each lesson section starts */
+.no-ticks .progress .ticks, .no-ticks .progress .here { display: none; }
+
+/* A little bounce on the label when a new section starts */
+@keyframes label-pop { 0% { transform: scale(1); } 40% { transform: scale(1.12); } 100% { transform: scale(1); } }
+.progress.popped .label { animation: label-pop .45s ease-out; }
+/* Sparkle when the fill grows */
+@keyframes glow { 0% { box-shadow: 0 0 0 0 rgba(47, 191, 90, .45); } 100% { box-shadow: 0 0 0 10px rgba(47, 191, 90, 0); } }
+.progress-wrap { border-radius: 999px; }
+.progress-wrap.grew { animation: glow .7s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .progress .fill, .progress .here { transition: none; }
+  .v-candy .progress .fill, .progress.popped .label, .progress-wrap.grew { animation: none; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <div class="stages">
+    <section class="stage today" id="today-block">
+      <p class="stage-title">Today</p>
+      <div class="editor-stub"></div>
+      <div class="button-row">
+        <span class="button">RESET</span>
+        <span class="section-name" data-section></span>
+        <span class="button back">BACK</span>
+      </div>
+      <div class="bar-row"><progress max=100 value=0 data-today></progress></div>
+      <div class="info-links">How to Play | Lesson Sections | About | FAQ | Terms of Use | Privacy | Contact | © 2015</div>
+    </section>
+
+    <section class="stage modern v-pill" id="modern">
+      <p class="stage-title">New</p>
+      <div class="editor-stub"></div>
+      <div class="button-row">
+        <span class="button">RESET</span>
+        <span class="section-name" data-section></span>
+        <span class="button back">BACK</span>
+      </div>
+      <div class="bar-row">
+        <div class="progress-wrap" id="wrap">
+          <div class="progress" id="bar" role="progressbar" aria-valuemin="1">
+            <div class="ticks" id="ticks-under"></div>
+            <div class="here" id="here"></div>
+            <div class="label under" id="label-under"></div>
+            <div class="fill" id="fill">
+              <div class="ticks" id="ticks-over"></div>
+              <div class="label" id="label-over"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="info-links">How to Play | Lesson Sections | About | FAQ | Terms of Use | Privacy | Contact | © 2015</div>
+    </section>
+  </div>
+
+  <form class="controls" id="controls" onsubmit="return false">
+    <h1>Lesson progress playground</h1>
+    <p class="sub">The bar under the editor. Move through the real lessons below and see how it reads.</p>
+
+    <fieldset>
+      <legend>Try it</legend>
+      <div class="field"><span>Lesson</span><input type=range name=lesson min=1 max=357 value=12><output data-for=lesson></output></div>
+      <div class="row">
+        <button type=button class="chip" id="back">◀ Back</button>
+        <button type=button class="chip" id="next">Next ▶</button>
+        <button type=button class="chip" id="play">Play through</button>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Style</legend>
+      <label class="variant"><input type=radio name=style value=pill checked> Soft pill<small>Solid green fill in a soft grey track.</small></label>
+      <label class="variant"><input type=radio name=style value=bubble> Bubble outline<small>Same edge and gradient as the speech bubbles.</small></label>
+      <label class="variant"><input type=radio name=style value=candy> Candy stripes<small>A modern take on today's striped bar, drifting slowly.</small></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>In the middle</legend>
+      <div class="field wide"><span>Label</span>
+        <select name=label>
+          <option value=percent>12% completed</option>
+          <option value=count>12 / 357</option>
+          <option value=section>Section name</option>
+          <option value=sectionStep>Section name · 3 / 12</option>
+          <option value=sectionStepPct selected>Section name · 3 / 12 · 49%</option>
+          <option value=both>12 / 357 · 3%</option>
+        </select>
+      </div>
+      <label class="check"><input type=checkbox name=sectionAbove checked> Also show the section name above the bar</label>
+      <label class="check"><input type=checkbox name=ticks> Mark where sections start</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Size</legend>
+      <div class="field"><span>Width</span><input type=range name=width min=150 max=600 step=10 value=360><output data-for=width></output></div>
+      <div class="field"><span>Height</span><input type=range name=height min=8 max=30 value=22><output data-for=height></output></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Language</legend>
+      <div class="field wide"><span>Language</span>
+        <select name=lang>
+          <option value=en selected>English</option>
+          <option value=de>Deutsch</option>
+          <option value=jp>日本語</option>
+          <option value=hu>Magyar</option>
+          <option value=nl>Nederlands</option>
+        </select>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Show</legend>
+      <label class="check"><input type=checkbox name=today checked> Today's look for comparison</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Your picks</legend>
+      <textarea id="picks" readonly></textarea>
+      <div style="margin-top:6px"><button type=button class="chip" id="copy">Copy picks</button> <span id="copied" style="color:#1d6b2b"></span></div>
+    </fieldset>
+  </form>
+</div>
+
+<script src=../codemonster-lessons.js></script>
+<script src=../codemonster-i18n.js></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var form = $('#controls');
+  var modern = $('#modern');
+  var TOTAL = lessons.length;
+
+  // Which section each lesson belongs to (a lesson without one keeps the last)
+  var sections = [];   // { start, count, names }
+  lessons.forEach(function (l, i) {
+    if (l.lessonSection != null || i === 0) {
+      sections.push({ start: i, count: 0, names: l.lessonSection || { en: '' } });
+    }
+    sections[sections.length - 1].count++;
+  });
+  function sectionOf(i) {
+    for (var s = sections.length - 1; s >= 0; s--) if (sections[s].start <= i) return s;
+    return 0;
+  }
+  function sectionName(s, lang) {
+    var n = sections[s].names;
+    return typeof n === 'string' ? n : (n[lang] || n.en || '');
+  }
+
+  var o = {}, shown = null;
+
+  function read() {
+    var fd = new FormData(form);
+    return {
+      lesson: +fd.get('lesson'), style: fd.get('style'), label: fd.get('label'),
+      sectionAbove: form.elements.sectionAbove.checked, ticks: form.elements.ticks.checked,
+      width: +fd.get('width'), height: +fd.get('height'), lang: fd.get('lang'),
+      today: form.elements.today.checked,
+    };
+  }
+
+  function labelText(i, s) {
+    var n = i + 1;
+    var pct = Math.floor(n * 100 / TOTAL);
+    var step = (i - sections[s].start + 1) + ' / ' + sections[s].count;
+    var done = (percentCompletedMessage[o.lang] || percentCompletedMessage.en);
+    switch (o.label) {
+      case 'percent': return pct + done;
+      case 'count': return n + ' / ' + TOTAL;
+      case 'section': return sectionName(s, o.lang);
+      case 'sectionStep': return sectionName(s, o.lang) + ' · ' + step;
+      case 'sectionStepPct': return sectionName(s, o.lang) + ' · ' + step + ' · ' + pct + '%';
+      default: return n + ' / ' + TOTAL + ' · ' + pct + '%';
+    }
+  }
+
+  function zoom() { return parseFloat(document.body.style.zoom) || 1; }
+
+  function drawTicks() {
+    var html = '';
+    sections.forEach(function (sec, k) {
+      if (k === 0) return;
+      html += '<span class="tick" style="left:' + (sec.start / TOTAL * 100) + '%"></span>';
+    });
+    $('#ticks-under').innerHTML = html;
+    $('#ticks-over').innerHTML = html;
+    $('#ticks-over').style.width = o.width + 'px';
+  }
+
+  function render(animate) {
+    var i = o.lesson - 1, s = sectionOf(i);
+    var pct = (i + 1) / TOTAL * 100;
+    var text = labelText(i, s);
+    $('#label-under').innerHTML = '<span></span>';
+    $('#label-over').innerHTML = '<span></span>';
+    $('#label-under span').textContent = text;
+    $('#label-over span').textContent = text;
+    // A long section name widens the bar rather than spilling out of it
+    var need = Math.ceil($('#label-under span').getBoundingClientRect().width / zoom()) + o.height + 16;
+    modern.style.setProperty('--w', Math.max(o.width, need) + 'px');
+    $('#ticks-over').style.width = Math.max(o.width, need) + 'px';
+    $('#fill').style.width = pct + '%';
+    $('#here').style.left = (sections[s].start / TOTAL * 100) + '%';
+    $('#here').style.width = (sections[s].count / TOTAL * 100) + '%';
+    var bar = $('#bar');
+    bar.setAttribute('aria-valuemax', TOTAL);
+    bar.setAttribute('aria-valuenow', i + 1);
+    bar.setAttribute('aria-valuetext', text);
+    // The label only fits when the bar is tall enough
+    bar.classList.toggle('small', o.height < 14);
+
+    $$('[data-section]').forEach(function (el) {
+      var hide = el.closest('.modern') && (!o.sectionAbove || /^section/.test(o.label));
+      el.style.visibility = hide ? 'hidden' : '';
+      el.textContent = sectionName(s, o.lang);
+    });
+    var today = $('[data-today]');
+    today.value = Math.floor((i + 1) * 100 / TOTAL);
+
+    if (animate && shown) {
+      if (shown.section !== s) { bar.classList.remove('popped'); void bar.offsetWidth; bar.classList.add('popped'); }
+      if (i > shown.lesson) { var w = $('#wrap'); w.classList.remove('grew'); void w.offsetWidth; w.classList.add('grew'); }
+    }
+    shown = { lesson: i, section: s };
+  }
+
+  function apply(animate) {
+    o = read();
+    modern.className = 'stage modern v-' + o.style + (o.ticks ? '' : ' no-ticks');
+    modern.style.setProperty('--w', o.width + 'px');
+    modern.style.setProperty('--h', o.height + 'px');
+    $('#today-block').style.display = o.today ? '' : 'none';
+    $$('output[data-for]').forEach(function (out) {
+      var k = out.getAttribute('data-for');
+      out.textContent = k === 'lesson' ? o.lesson : o[k] + 'px';
+    });
+    drawTicks();
+    render(animate);
+    writePicks();
+  }
+
+  function label(name, value) {
+    var radio = $$('input[name=' + name + ']', form).filter(function (x) { return x.value === value; })[0];
+    if (radio) return radio.parentNode.firstChild.textContent.trim() || radio.parentNode.textContent.trim();
+    var opt = $$('[name=' + name + '] option', form).filter(function (x) { return x.value === value; })[0];
+    return opt ? opt.textContent : value;
+  }
+
+  function writePicks() {
+    $('#picks').value = [
+      'Lesson progress picks:',
+      '- Style: ' + label('style', o.style) + ', ' + o.width + ' x ' + o.height + 'px',
+      '- In the middle: ' + label('label', o.label),
+      '- Section name above the bar: ' + (o.sectionAbove && !/^section/.test(o.label) ? 'yes' : 'no'),
+      '- Section marks: ' + (o.ticks ? 'yes' : 'no'),
+    ].join('\n');
+  }
+
+  function go(n) {
+    form.elements.lesson.value = Math.max(1, Math.min(TOTAL, n));
+    apply(true);
+  }
+  $('#next').onclick = function () { go(o.lesson + 1); };
+  $('#back').onclick = function () { go(o.lesson - 1); };
+  var playing = null;
+  $('#play').onclick = function () {
+    if (playing) { clearInterval(playing); playing = null; this.textContent = 'Play through'; return; }
+    this.textContent = 'Stop';
+    var btn = this;
+    playing = setInterval(function () {
+      if (o.lesson >= TOTAL) { clearInterval(playing); playing = null; btn.textContent = 'Play through'; return; }
+      go(o.lesson + 1);
+    }, 700);
+  };
+
+  form.addEventListener('input', function (e) { apply(e.target.name === 'lesson'); });
+  $('#copy').onclick = function () {
+    var t = $('#picks');
+    (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).catch(function () { t.select(); document.execCommand('copy'); })
+      .then(function () { $('#copied').textContent = 'Copied'; setTimeout(function () { $('#copied').textContent = ''; }, 1500); });
+  };
+
+  form.elements.lesson.max = TOTAL;
+  apply(false);
+})();
+</script>
+</body>
+</html>
