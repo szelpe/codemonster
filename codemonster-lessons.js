@@ -131,8 +131,8 @@ var lessons =
       en: "Monster like boxes square.",
       de: "Monster mögen Quadrate.",
       jp: "モンスターは<ruby>正方形<rp>(</rp><rt>せいほうけい</rt><rp>)</rp></ruby>がすき。",
-      hu: "Szörny szeret doboz négyzet.",
-      nl: "Monster vinden dozen vierkant mooi."
+      hu: "Imádom a négyzet alakú dobozokat.",
+      nl: "Ik vind vierkante dozen mooi."
     },
     code: "c.fillRect(20, 20, 80, 80);\n"
   },
@@ -232,8 +232,8 @@ var lessons =
       en: "Monster want two boxes.",
       de: "Monster mag 2 Quadrate.",
       jp: "モンスターは四角形が2つ欲しいな。",
-      hu: "Szörny kér két dobozt.",
-      nl: "Monster willen twee dozen."
+      hu: "Két dobozt szeretnék.",
+      nl: "Ik wil twee dozen."
     },
     code: "var size = 80;\nc.fillRect(20, 20, size, size);\nc.fillRect(90, 90, size, size);\n"
   },
@@ -270,8 +270,8 @@ var lessons =
       en: "Monster want more boxes.  Three boxes!",
       de: "Monster mag mehr Quadrate! 3 Quadrate!",
       jp: "モンスターはもっと四角形がほしいな。3つほしい！",
-      hu: "Szörny kér több doboz. Három dobozt!",
-      nl: "Monster willen meer dozen.  Drie dozen!"
+      hu: "Még több dobozt szeretnék. Három dobozt!",
+      nl: "Ik wil meer dozen.  Drie dozen!"
     },
     code: "var size = 80;\nc.fillRect(20, 20, size, size);\nc.fillRect(80, 80, size, size);\nc.fillRect(140, 140, size, size);\n"
   },
@@ -546,8 +546,8 @@ var lessons =
       en: "Let's go back to variables. Monster no like to repeat numbers. Can you replace both the 20 numbers with<span class=tutor-code>offset</span>?",
       de: "Lass uns zurück auf Variablen kommen. Monster mögen keine Wiederholungen. Kannst Du beide 20 mit<span class=tutor-code>offset</span>ersetzen?",
       jp: "では<ruby>変数<rp>（</rp><rt>へんすう</rt><rp>）</rp></ruby>にもどろう。モンスターは数字をくり返すのがスキじゃない。20という数字の両方を「<span class=tutor-code>offset</span>」にかえられるかな？",
-      hu: "Térjünk vissza a változókhoz. Szörny nem szeret szám ismétel. Ki tudod cserélni mindkét 20-as számot az<span class=tutor-code>offset</span>változóra?",
-      nl: "Laten we teruggaan naar variabelen. Monster houden niet van getallen herhalen. Kun je allebei de getallen 20 vervangen door<span class=tutor-code>offset</span>?"
+      hu: "Térjünk vissza a változókhoz. Nem szeretem ismételgetni a számokat. Ki tudod cserélni mindkét 20-as számot az<span class=tutor-code>offset</span>változóra?",
+      nl: "Laten we teruggaan naar variabelen. Ik hou er niet van om getallen te herhalen. Kun je allebei de getallen 20 vervangen door<span class=tutor-code>offset</span>?"
     },
     code: "var offset = 30;\nvar size = 80;\nc.fillStyle =\"lime\";\nc.fillRect(20, 20, size, size);\nc.fillRect(90, 90, size, size);\n",
     lessonSection: {
@@ -646,8 +646,8 @@ var lessons =
       en: "Monsters like adding.  Me add good.  Okay, now try changing<span class=tutor-code>offset</span>from 30 to 80.  See what happens?",
       de: "Monster mag addieren. Ich kann das! Okay, versuch<span class=tutor-code>offset</span>von 30 auf 80 zu ändern. Was passiert?",
       jp: "モンスターは足すのが大好き。足すっていいね。それでは<span class=tutor-code>var offset</span>を30から80にかえてみよう。何が起きるかな？",
-      hu: "Szörny szeret összeadni. Én jól összead. Rendben, most próbáld meg az<span class=tutor-code>offset</span>értékét 30-ról 80-ra átírni. Látod, mi történik?",
-      nl: "Monsters houden van optellen.  Monster goed optellen.  Oké, probeer nu<span class=tutor-code>offset</span>te veranderen van 30 in 80.  Zie je wat er gebeurt?"
+      hu: "A szörnyek szeretnek összeadni. Én nagyon ügyesen adok össze. Rendben, most próbáld meg az<span class=tutor-code>offset</span>értékét 30-ról 80-ra átírni. Látod, mi történik?",
+      nl: "Monsters houden van optellen.  Ik ben er heel goed in.  Oké, probeer nu<span class=tutor-code>offset</span>te veranderen van 30 in 80.  Zie je wat er gebeurt?"
     },
     code: "var offset = 30;\nvar size = 80;\nc.fillStyle =\"lime\";\nc.fillRect(offset, offset, size, size);\noffset = offset + 60;\nc.fillRect(offset, offset, size, size);\n"
   },
@@ -754,8 +754,8 @@ var lessons =
       en: "Remember<span class=tutor-code>rgba()</span>?  Monster like.  Can you make me three boxes with different colors?",
       de: "Erinnerst du dich an<span class=tutor-code>rgba()</span>? Monster mag das. Kannst du drei Quadrate mit verschiedenen Farben machen?",
       jp: "<span class=tutor-code>rgba()</span>をおぼえてるかな？&nbsp;モンスターはすきさ。3つの四角形をちがう色で作れるかな？",
-      hu: "Emlékszel az<span class=tutor-code>rgba()</span>függvényre? Szörny szeret. Tudsz nekem csinálni három különböző színű dobozt?",
-      nl: "Weet je<span class=tutor-code>rgba()</span>nog?  Monster vinden leuk.  Kun je voor mij drie dozen met verschillende kleuren maken?"
+      hu: "Emlékszel az<span class=tutor-code>rgba()</span>függvényre? Ezt szeretem. Tudsz nekem csinálni három különböző színű dobozt?",
+      nl: "Weet je<span class=tutor-code>rgba()</span>nog?  Die vind ik leuk.  Kun je voor mij drie dozen met verschillende kleuren maken?"
     },
     code: "var size = 80;\nvar offset = 20;\n\nc.fillStyle =\"rgba(0, 0, 255, 0.5)\";\nc.fillRect(offset, offset, size, size);\noffset = offset + 60;\nc.fillStyle =\"rgba(0, 0, 255, 0.5)\";\nc.fillRect(offset, offset, size, size);\noffset = offset + 60;\nc.fillStyle =\"rgba(0, 0, 255, 0.5)\";\nc.fillRect(offset, offset, size, size);\n"
   },
@@ -774,8 +774,8 @@ var lessons =
       en: "Monster no like writing code more than once.  Lots of writing the same code more than once here, me not like.",
       de: "Monster mag Code nicht mehr als einmal schreiben. Hier ist viel gleich. Mag ich nicht.",
       jp: "モンスター、コード、一度しか書かない。何度も同じコードを書く、スキジャナイ。",
-      hu: "Szörny nem szeret kódot többször leír. Itt sokszor ugyanaz a kód van leírva, én nem szeret.",
-      nl: "Monster houden niet van code vaker dan één keer schrijven.  Hier heel veel keer dezelfde code schrijven, monster niet leuk vinden."
+      hu: "Nem szeretem ugyanazt a kódot többször leírni. Itt sokszor ugyanaz a kód van leírva, és ez nem tetszik.",
+      nl: "Ik hou er niet van om code vaker dan één keer te schrijven.  Hier staat heel vaak dezelfde code, en dat vind ik niet leuk."
     },
     code: "var size = 80;\nvar offset = 20;\n\nc.fillStyle =\"blue\";\n\nc.fillRect(offset, offset, size, size);\noffset = offset + 40;\nc.fillRect(offset, offset, size, size);\noffset = offset + 40;\nc.fillRect(offset, offset, size, size);\n",
     lessonSection: {
@@ -791,8 +791,8 @@ var lessons =
       en: "This is called a<span class=tutor-code>for</span>loop.  It repeats code without writing it more than once.  Me like.  Try changing the 3 to 5!",
       de: "Das hier ist eine<span class=tutor-code>for</span>Schleife. Sie wiederholt Sachen ohne dass man das mehrmals schreiben muss. Ich mag das. Versuche die 3 in 5 zu ändern!",
       jp: "これは<span class=tutor-code>for</span>ループ（くりかえし）とよぶのさ。何か同じことをくり返したいとき、コードを何度も書かずにすむんだ。モンスター、スキ。3を5にかえて、ためしてみよう！",
-      hu: "Ennek a neve<span class=tutor-code>for</span>ciklus. Megismétli a kódot anélkül, hogy többször le kellene írni. Én szeret. Próbáld meg a 3-at 5-re átírni!",
-      nl: "Dit heet een<span class=tutor-code>for</span>lus.  Die herhaalt code zonder dat je hem vaker dan één keer hoeft te schrijven.  Monster vinden leuk.  Probeer de 3 te veranderen in 5!"
+      hu: "Ennek a neve<span class=tutor-code>for</span>ciklus. Megismétli a kódot anélkül, hogy többször le kellene írni. Ezt szeretem. Próbáld meg a 3-at 5-re átírni!",
+      nl: "Dit heet een<span class=tutor-code>for</span>lus.  Die herhaalt code zonder dat je hem vaker dan één keer hoeft te schrijven.  Dat vind ik leuk.  Probeer de 3 te veranderen in 5!"
     },
     code: "var size = 80;\nvar offset = 20;\n\nc.fillStyle =\"blue\";\nfor (var i = 0; i < 3; i = i + 1) {\n  c.fillRect(offset, offset, size, size);\n  offset = offset + 40;\n}\n"
   },
@@ -922,8 +922,8 @@ var lessons =
       en: "Monster draw line. What do you think<span class=tutor-code>moveTo()</span>does?<span class=tutor-code>lineTo()</span>? Try changing 20 to 50.",
       de: "Monster malt Linien. Was meinst du was<span class=tutor-code>moveTo()</span>macht? Und<span class=tutor-code>lineTo()</span>? Probier die 20 in 50 zu ändern.",
       jp: "モンスター、線をかくよ。<span class=tutor-code>moveTo()</span>は何をするかな？&nbsp;<span class=tutor-code>lineTo()</span>は？&nbsp;20から50にかえてみよう。",
-      hu: "Szörny rajzol vonal. Szerinted mit csinál a<span class=tutor-code>moveTo()</span>? És a<span class=tutor-code>lineTo()</span>? Próbáld meg a 20-at 50-re átírni.",
-      nl: "Monster tekenen lijn. Wat denk je dat<span class=tutor-code>moveTo()</span>doet?<span class=tutor-code>lineTo()</span>? Probeer 20 te veranderen in 50."
+      hu: "Rajzolok egy vonalat. Szerinted mit csinál a<span class=tutor-code>moveTo()</span>? És a<span class=tutor-code>lineTo()</span>? Próbáld meg a 20-at 50-re átírni.",
+      nl: "Ik teken een lijn. Wat denk je dat<span class=tutor-code>moveTo()</span>doet?<span class=tutor-code>lineTo()</span>? Probeer 20 te veranderen in 50."
     },
     code: "c.beginPath();\nc.moveTo(30, 20);\nc.lineTo(120, 40);\nc.stroke();\n",
     lessonSection: {
@@ -1025,8 +1025,8 @@ var lessons =
       en: "Okay, an orange triangle.  Like blue better.  Can you make it blue?",
       de: "Okay, ein orangenes Dreieck. Ich mal blau lieber. Kannst du es blau (blue) machen?",
 		jp: "なるほど、オレンジの三角形か。青の方がすきなんだよな。青にかえられる？",
-      hu: "Oké, egy narancssárga háromszög.  Szörny kék jobban szeret.  Át tudod színezni \"blue\" (kék) színűre?",
-      nl: "Oké, een oranje driehoek. Monster vinden blauw mooier. Kun je hem blauw maken, met \"blue\"?"
+      hu: "Oké, egy narancssárga háromszög.  Nekem a kék jobban tetszik.  Át tudod színezni \"blue\" (kék) színűre?",
+      nl: "Oké, een oranje driehoek. Ik vind blauw mooier. Kun je hem blauw maken, met \"blue\"?"
     },
     code: "c.beginPath();\nc.strokeStyle = \"orange\";\nc.moveTo(100, 30);\nc.lineTo(150, 115);\nc.lineTo(50, 115);\nc.lineTo(100, 30);\nc.stroke();\n"
   },
@@ -1279,8 +1279,8 @@ var lessons =
       en: "Code Monster no like repeating self.  No like.  No like.  For loops avoid repeating.  Me now show you functions too. Functions also avoid repeating.",
       de: "Code Monster mag keine Wiederholungen. Schlecht! Schlecht! For Schleifen vermeiden Wiederholungen. Ich zeig jetzt Funktionen. Funktionen vermeiden auch Wiederholungen.",
       jp: "コードモンスター、自分でくり返すの大きらいなんだ。ほんとに、ほんとに、大きらい。<br>for ループを使えばくり返さなくてすむよね。それに今から「<ruby>function<rp>(</rp><rt>ファンクション</rt><rp>)</rp></ruby>」というものを教えてあげるよ。function は命れいをまとめたもので、何度でも使い回しできるんだ。",
-      hu: "Kódszörny nem szeret ismétel magát.  Nem szeret.  Nem szeret.  For ciklus elkerül ismétlés.  Szörny most mutat neked függvény is. Függvény is elkerül ismétlés.",
-      nl: "Codemonster niet houden van zichzelf herhalen. Niet leuk. Niet leuk. For-lussen herhalen voorkomen. Monster nu ook functies laten zien. Functies ook herhalen voorkomen."
+      hu: "Kódszörny nem szereti ismételni magát.  Nem szereti.  Tényleg nem szereti!  A for ciklussal elkerülhetjük az ismétlést.  Most megmutatom a függvényeket is. A függvényekkel is elkerülhetjük az ismétlést.",
+      nl: "Codemonster houdt er niet van om zichzelf te herhalen. Niet leuk. Echt niet leuk! Met for-lussen voorkom je herhaling. Nu laat ik je ook functies zien. Functies voorkomen ook herhaling."
     },
     code: "// All work and no play\n// make monster a dull boy\n// All work and no play\n// make monster a dull boy\n// All work and no play\n// make monster a dull boy\n",
     lessonSection: {
@@ -1380,8 +1380,8 @@ var lessons =
       en: "Here are two stars, but all that repeating myself hurts. No like. What we do?",
       de: "Hier sind zwei Sterne, aber all die Wiederholungen tun weh. Mag ich nicht. Was können wir da machen?",
       jp: "ここに星が2つあるんだ。でも、くり返しだからイヤになっちゃうよ。くり返し、きらーい。どうすればいい？",
-      hu: "Itt van két csillag, de ez a sok ismételgetés fáj. Szörny nem szeret. Mit csinálni most?",
-      nl: "Hier zijn twee sterren, maar al dat herhalen doet pijn. Niet leuk. Wat wij nu doen?"
+      hu: "Itt van két csillag, de ez a sok ismételgetés fáj. Ez nem tetszik. Mit csináljunk?",
+      nl: "Hier zijn twee sterren, maar al dat herhalen doet pijn. Niet leuk. Wat doen we nu?"
     },
     code: "c.fillStyle = \"gold\";\n\nvar x = 50;\nvar y = 100;\nvar size = 100;\n\nc.beginPath();\nc.moveTo(x, y);\nc.lineTo(x + size, y);\nc.lineTo(x + size * 0.15, y + size * 0.5);\nc.lineTo(x + size / 2, y - size * 0.4);\nc.lineTo(x + size * 0.85, y + size * 0.5);\nc.lineTo(x, y);\nc.fill();\nx += 100;\ny += 50;\nc.beginPath();\nc.moveTo(x, y);\nc.lineTo(x + size, y);\nc.lineTo(x + size * 0.15, y + size * 0.5);\nc.lineTo(x + size / 2, y - size * 0.4);\nc.lineTo(x + size * 0.85, y + size * 0.5);\nc.lineTo(x, y);\nc.fill();\n"
   },
@@ -1516,8 +1516,8 @@ var lessons =
       en: "Ugh, me tired of seeing stars.  Lines where it's at.  Here two separate lines. See how much is repeated? No like. What can we do?",
       de: "Hmm...will keine Sterne mehr sehen. Linien jetzt! Hier sind 2 Linien. Siehst du wie sich das wiederholt? Ich mag das nicht. Was können wir da tun?",
       jp: "ふー、星を見るのにつかれちゃった。線をひこう。2本のべつべつの線。どれだけくり返してある？&nbsp;&nbsp;くり返し、きらーい。どうれすばいい？",
-      hu: "Pfuj, Szörny belefárad csillagokba.  Most vonal a menő.  Itt két külön vonal. Látod, mennyi ismétlés? Szörny nem szeret. Mit tudunk tenni?",
-      nl: "Bah, monster moe van sterren zien. Lijnen, daar gaat het om. Hier twee losse lijnen. Zie je hoeveel er herhaald wordt? Niet leuk. Wat kunnen we doen?"
+      hu: "Pfuj, elegem van a csillagokból.  Most a vonalak a menők.  Itt van két külön vonal. Látod, mennyi az ismétlés? Ez nem tetszik. Mit tudunk tenni?",
+      nl: "Bah, ik ben die sterren zat. Lijnen, daar gaat het om. Hier zijn twee losse lijnen. Zie je hoeveel er herhaald wordt? Niet leuk. Wat kunnen we doen?"
     },
     code: "c.beginPath();\nc.moveTo(20, 20);\nc.lineTo(200, 20);\nc.stroke();\nc.beginPath();\nc.moveTo(20, 50);\nc.lineTo(200, 50);\nc.stroke();\n",
     lessonSection: {
@@ -1600,8 +1600,8 @@ var lessons =
       en: "Ooo!  Me like!  Try changing<span class=tutor-code>num</span>,<span class=tutor-code>px</span>, or<span class=tutor-code>py</span>!",
       de: "Oh! Schön! Versuche<span class=tutor-code>num</span>,<span class=tutor-code>px</span>oder<span class=tutor-code>py</span>zu ändern!",
       jp: "おー！&nbsp;&nbsp;これいい！&nbsp;<span class=tutor-code>var num</span>や<span class=tutor-code>var px</span>、<span class=tutor-code>var py</span>の数字をかえてみよう！",
-      hu: "Óóó!  Szörny szeret!  Próbáld megváltoztatni a<span class=tutor-code>num</span>,<span class=tutor-code>px</span>vagy<span class=tutor-code>py</span>értékét!",
-      nl: "Ooo! Monster vinden mooi! Probeer<span class=tutor-code>num</span>,<span class=tutor-code>px</span>of<span class=tutor-code>py</span>te veranderen!"
+      hu: "Óóó!  Ez tetszik!  Próbáld megváltoztatni a<span class=tutor-code>num</span>,<span class=tutor-code>px</span>vagy<span class=tutor-code>py</span>értékét!",
+      nl: "Ooo! Die vind ik mooi! Probeer<span class=tutor-code>num</span>,<span class=tutor-code>px</span>of<span class=tutor-code>py</span>te veranderen!"
     },
     code: "var num = 20;\nvar px = 200;\nvar py = 150;\nvar w = c.canvas.width;\nvar h = c.canvas.height;\n\nfor (var i = 0; i < num; i = i + 1) {\n  var y = i * h / (num - 1);\n  drawLine(400, y, px, py);\n  var x = y * w / h;\n  drawLine(x, 300, px, py);\n}\n\nfunction drawLine(x1, y1, x2, y2) {\n  c.beginPath();\n  c.moveTo(x1, y1);\n  c.lineTo(x2, y2);\n  c.stroke();\n}\n"
   },
@@ -1630,8 +1630,8 @@ var lessons =
       en: "When me little monster, me draw these.  You like too?  Change number of lines!",
       de: "Als ich ein kleines Monster war, habe ich sowas gemacht. Magst Du es auch? Versuche die Anzahl der Linien zu ändern!",
       jp: "オレが小さかったころ、こんな線をかいたよ。気に入った？&nbsp;線の数をかえてみて！",
-      hu: "Amikor Szörny kicsi szörny, Szörny ezeket rajzol.  Te is szeret?  Változtasd meg vonalak száma!",
-      nl: "Toen monster klein monstertje, monster deze tekenen. Jij ook leuk vinden? Verander aantal lijnen!"
+      hu: "Amikor még kicsi szörny voltam, ilyeneket rajzoltam.  Neked is tetszik?  Változtasd meg a vonalak számát!",
+      nl: "Toen ik een klein monstertje was, tekende ik deze. Vind jij ze ook leuk? Verander het aantal lijnen!"
     },
     code: "var num = 10;\nvar w = c.canvas.width;\nvar h = c.canvas.height;\n\nfor (var i = 0; i < num; i = i + 1) {\n  var x = i * w / (num - 1);\n  var y = i * h / (num - 1);\n  drawLine(0, y, x, h);\n}\n\nfunction drawLine(x1, y1, x2, y2) {\n  c.beginPath();\n  c.moveTo(x1, y1);\n  c.lineTo(x2, y2);\n  c.stroke();\n}\n",
     lessonSection: {
@@ -1723,8 +1723,8 @@ var lessons =
       en: "Look, one line. Huh. Want more. It would be easier to add more lines if we had that<span class=tutor-code>drawLine()</span>function again.  Can you write that and then make this line use it? Hint: Create a function with<span class=tutor-code>function doStuff(a, b, c, d) {</span>",
       de: "Guck mal, eine Linie. Ich will mehr! Es wäre einfacher wenn wir wieder die<span class=tutor-code>drawLine()</span>Funktion hätten. Kannst du die schreiben und dann die Linie unten damit zeichnen? Tip:<span class=tutor-code>function doStuff(a, b, c, d) {</span>",
       jp: "見て、線が1本だけだね。もっとほしいな。あの<span class=tutor-code>drawLine()</span>があれば、線を足すのはかんたんになるだろうね。書ける？&nbsp;<br>ヒント：functionの名前はすきなものをつけていいんだよ。すきなアルファベットや数字を使ってね！&nbsp;<span class=tutor-code>function ○○○(a, b, c, d) {</span>みたいに。",
-      hu: "Nézd, egy vonal. Hm. Szörny akar több. Könnyebb lenne több vonalat hozzáadni, ha újra itt lenne az a<span class=tutor-code>drawLine()</span>függvény.  Meg tudod írni, és aztán ezt a vonalat is azzal rajzolni? Tipp: függvényt így hozhatsz létre:<span class=tutor-code>function doStuff(a, b, c, d) {</span>",
-      nl: "Kijk, één lijn. Hm. Wil meer. Het zou makkelijker zijn om meer lijnen toe te voegen als we die<span class=tutor-code>drawLine()</span>functie weer hadden. Kun je die schrijven en deze lijn hem dan laten gebruiken? Tip: maak een functie met<span class=tutor-code>function doStuff(a, b, c, d) {</span>"
+      hu: "Nézd, egy vonal. Hm. Többet szeretnék. Könnyebb lenne több vonalat hozzáadni, ha újra itt lenne az a<span class=tutor-code>drawLine()</span>függvény.  Meg tudod írni, és aztán ezt a vonalat is azzal rajzolni? Tipp: függvényt így hozhatsz létre:<span class=tutor-code>function doStuff(a, b, c, d) {</span>",
+      nl: "Kijk, één lijn. Hm. Ik wil er meer. Het zou makkelijker zijn om meer lijnen toe te voegen als we die<span class=tutor-code>drawLine()</span>functie weer hadden. Kun je die schrijven en deze lijn hem dan laten gebruiken? Tip: maak een functie met<span class=tutor-code>function doStuff(a, b, c, d) {</span>"
     },
     code: "c.beginPath();\nc.moveTo(30, 20);\nc.lineTo(200, 50);\nc.stroke();\n"
   },
@@ -1752,8 +1752,8 @@ var lessons =
       en: "You get something like this?  You getting good!  Try playing with the numbers! I like<span class=tutor-code>n</span>of 40 and<span class=tutor-code>dy</span>of 5!",
       de: "Hast du das geschafft? So wie das hier? Du wirst gut! Probier andere Zahlen.<span class=tutor-code>n</span>= 40 oder<span class=tutor-code>dy</span>= 5!",
 		jp: "これは分かるかな？&nbsp;上手になってきたね！&nbsp;数字で遊んでみよう！&nbsp;<br>40の<span class=tutor-code>n</span>と5の<span class=tutor-code>dy</span>がいいな！",
-      hu: "Valami ilyesmi jött ki?  Te egyre ügyes!  Játssz a számokkal! Szörny szereti, ha az<span class=tutor-code>n</span>40, a<span class=tutor-code>dy</span>pedig 5!",
-      nl: "Kreeg je zoiets als dit? Jij goed worden! Speel eens met de getallen! Ik vind<span class=tutor-code>n</span>op 40 en<span class=tutor-code>dy</span>op 5 leuk!"
+      hu: "Valami ilyesmi jött ki?  Egyre ügyesebb vagy!  Játssz a számokkal! Szörny szereti, ha az<span class=tutor-code>n</span>40, a<span class=tutor-code>dy</span>pedig 5!",
+      nl: "Kreeg je zoiets als dit? Je wordt steeds beter! Speel eens met de getallen! Ik vind<span class=tutor-code>n</span>op 40 en<span class=tutor-code>dy</span>op 5 leuk!"
     },
     code: "var n = 10;\nvar dy = 10;\nfor (var i = 0; i < n; i = i + 1) {\n  var y = 20 + i * dy;\n  drawLine(30, y, 200, y + 30);\n}\n\nfunction drawLine(x1, y1, x2, y2) {\n  c.beginPath();\n  c.moveTo(x1, y1);\n  c.lineTo(x2, y2);\n  c.stroke();\n}\n"
   },
@@ -1762,8 +1762,8 @@ var lessons =
       en: "Me miss boxes.  Hey, look, boxes, can erase!  Try moving the white box from (50, 50) to (20, 20)!",
       de: "Ich vermisse Quadrate! Schau mal, Quadrate kann ich löschen! Versuch das Quadrat von (50, 50) nach (20, 20) zu bewegen!",
       jp: "そろそろ四角形がみたいな。おっ、四角形を消すのもできるよ！&nbsp;白い四角形を(50, 50)から(20, 20)に動かしてみよう！",
-      hu: "Szörny hiányol dobozok.  Hé, nézd, dobozok, tud radíroz!  Próbáld arrébb tenni a fehér dobozt az (50, 50) helyről a (20, 20) helyre!",
-      nl: "Monster missen dozen. Hé, kijk, dozen, kunnen gummen! Probeer de witte doos van (50, 50) naar (20, 20) te verplaatsen!"
+      hu: "Hiányoznak a dobozok.  Hé, nézd, a dobozokkal radírozni is lehet!  Próbáld arrébb tenni a fehér dobozt az (50, 50) helyről a (20, 20) helyre!",
+      nl: "Ik mis de dozen. Hé, kijk, met dozen kun je ook gummen! Probeer de witte doos van (50, 50) naar (20, 20) te verplaatsen!"
     },
     code: "function fillSquare(w, h, s) {\n  c.fillRect(w, h, s, s);\n}\n\nc.fillStyle = \"blue\";\nfillSquare(10, 10, 100);\nfillSquare(100, 100, 100);\nc.fillStyle = \"white\";\nfillSquare(50, 50, 100);\n",
     lessonSection: {
@@ -1799,8 +1799,8 @@ var lessons =
       en: "Me like this guy.  Ooo, friend.",
       de: "Ich man den Kerl. Freund!",
       jp: "オレ、これ、すきだなぁ。おー、友よ。",
-      hu: "Szörny szereti ezt a fickót.  Óóó, barát.",
-      nl: "Monster vinden dit mannetje leuk. Ooo, vriend."
+      hu: "Szörny szereti ezt a fickót.  Óóó, egy barát!",
+      nl: "Ik vind dit mannetje leuk. Ooo, een vriendje!"
     },
     code: "c.fillStyle = \"blue\";\nc.fillRect(50, 20, 200, 200);\n// Eyes\nc.clearRect(80, 50, 20, 20);\nc.clearRect(150, 50, 20, 20);\n// Mouth\nc.clearRect(70, 150, 100, 10);\n"
   },
@@ -2096,8 +2096,8 @@ var lessons =
       en: "Me try using variables.  Does that make it easier?  Not sure it does. What do you think?",
       de: "Versuch Variablen zu benutzen? Wird das einfacher? Hmm...ich weiss nicht. Was denkst du?",
       jp: "<ruby>変数<rp>（</rp><rt>へんすう</rt><rp>）</rp></ruby>をつかってみるよ。どう、かんたんになった？&nbsp;そうでもないかな？",
-      hu: "Szörny próbál változókkal. Így könnyebb? Nem biztos, hogy az. Te mit gondolsz?",
-      nl: "Monster proberen met variabelen.  Maakt dat het makkelijker?  Monster weten niet zeker. Wat denk jij?"
+      hu: "Megpróbálom változókkal. Így könnyebb? Nem biztos, hogy az. Te mit gondolsz?",
+      nl: "Ik probeer het met variabelen.  Maakt dat het makkelijker?  Ik weet het niet zeker. Wat denk jij?"
     },
     code: "var w = c.canvas.width;\nvar h = c.canvas.height;\n\ndrawLine(w * 0.5, h, w * 0.5, h * 0.7);\ndrawLine(w * 0.5, h * 0.7, w * 0.4, h * 0.5);\ndrawLine(w * 0.5, h * 0.7, w * 0.6, h * 0.5);\n\nfunction drawLine(x1, y1, x2, y2) {\n  c.beginPath();\n  c.moveTo(x1, y1);\n  c.lineTo(x2, y2);\n  c.stroke();\n}\n"
   },
@@ -2116,7 +2116,7 @@ var lessons =
       de: "Nein, ich sehe keinen Weg mit einer for Schleife einen Baum zu zeichnen. Was können wir noch benutzen? Funktionen vielleicht?",
       jp: "forループで木をかくのはできないみたいだな。他に何が使えるかな。functionを使ったらいいかな？",
       hu: "Nem, nem látom, hogyan lehetne for ciklussal könnyen fát rajzolni. Mi van még nekünk? Használhatunk függvényeket?",
-      nl: "Nee, ik zie geen manier om makkelijk bomen te tekenen met een for-lus.  Wat wij nog meer hebben?  Kunnen we functies gebruiken?"
+      nl: "Nee, ik zie geen manier om makkelijk bomen te tekenen met een for-lus.  Wat hebben we nog meer?  Kunnen we functies gebruiken?"
     }
   },
   {
@@ -2162,8 +2162,8 @@ var lessons =
       en: "Ah, me know, make function use itself! Can you see what this is doing?",
       de: "Ah, ich weiss: wir lassen die Funktion sich selber aufrufen! Siehst du wie das funktioniert?",
 		jp: "あ、オレ分かるよ。こんな風にすればいいんだ。何をしているか分かるかな？",
-      hu: "Á, Szörny tudja, függvény használja saját magát! Látod, mit csinál ez?",
-      nl: "Ah, monster weten het, functie zichzelf laten gebruiken! Zie je wat dit doet?"
+      hu: "Á, tudom már: a függvény használja saját magát! Látod, mit csinál ez?",
+      nl: "Ah, ik weet het: laat de functie zichzelf gebruiken! Zie je wat dit doet?"
     },
     code: "var w = c.canvas.width;\nvar h = c.canvas.height;\n\ndrawBranch(w/2, h, 100, 0);\n\nfunction drawBranch(x, y, l, direction) {\n  var x2 = x + l * direction;\n  var y2 = y - l;\n  drawLine(x, y, x2, y2);\n  if (l > 20) {\n    // Call drawBranch twice more\n    drawBranch(x2, y2, l / 2, -0.8);\n    drawBranch(x2, y2, l / 2, 0.8);\n  }\n}\n\nfunction drawLine(x1, y1, x2, y2) {\n  c.beginPath();\n  c.moveTo(x1, y1);\n  c.lineTo(x2, y2);\n  c.stroke();\n}\n",
     lessonSection: {
@@ -2189,8 +2189,8 @@ var lessons =
       en: "There are a couple new things here.  Monster stop to explain.",
       de: "Hier sind einige neue Sachen die du noch nicht kennst. Monster erklärt wie's funktioniert.",
       jp: "新しいことがいくつかあるな。ここで止まって、せつ明しよう。",
-      hu: "Van itt néhány új dolog. Szörny megáll, elmagyaráz.",
-      nl: "Er zitten hier een paar nieuwe dingen in.  Monster stoppen om uit te leggen."
+      hu: "Van itt néhány új dolog. Megállok, és elmagyarázom őket.",
+      nl: "Er zitten hier een paar nieuwe dingen in.  Ik leg ze even uit."
     }
   },
   {
@@ -3187,8 +3187,8 @@ var lessons =
       en: "You know, monster has a secret.  Monster been hiding something from you.",
       de: "Weisst du das das Monster ein Geheimnis hat? Monster hat etwas vor dir versteckt.",
       jp: "知ってる？&nbsp;モンスターはひみつを持ってるんだ。モンスターは何かをかくしているよ。",
-      hu: "Tudod, Szörnynek van titka.  Szörny eddig rejteget valamit előled.",
-      nl: "Weet je, monster heeft een geheim.  Monster iets voor jou verstoppen."
+      hu: "Tudod, Szörnynek van titka.  Eddig eltitkoltam előled valamit.",
+      nl: "Weet je, monster heeft een geheim.  Ik heb iets voor je verborgen gehouden."
     },
     lessonSection: {
       en: "Canvas Object",
@@ -3292,8 +3292,8 @@ var lessons =
       en: "A big new thing here.  Monster explain.",
       de: "Das ist ganz wichtig. Monster erklärt.",
       jp: "ここに大事なことがある。モンスターがせつめいする。",
-      hu: "Itt egy nagy új dolog.  Szörny elmagyaráz.",
-      nl: "Iets groots en nieuws hier.  Monster uitleggen."
+      hu: "Itt egy nagy új dolog.  Elmagyarázom.",
+      nl: "Iets groots en nieuws hier.  Ik leg het uit."
     }
   },
   {
