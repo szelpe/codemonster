@@ -2,10 +2,11 @@
   "name": "monster-voice",
   "private": true,
   "type": "module",
-  "description": "Record the monster's voice for the lesson bubbles with Kokoro",
+  "description": "Record the monster's voice with Kokoro, and compare cloud voices",
   "scripts": {
     "record": "node record.mjs",
-    "check": "node record.mjs --check"
+    "check": "node record.mjs --check",
+    "compare": "node compare.mjs"
   },
   "dependencies": {
     "kokoro-js": "1.2.1"

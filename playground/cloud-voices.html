@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang=en>
+<head>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width, initial-scale=1">
+<title>Cloud Voice Comparison</title>
+<link rel=icon type="image/png" href=../i/favicon.png>
+<style>
+@font-face {
+  font-family: "Nunito";
+  src: url(../fonts/nunito-latin.woff2) format("woff2");
+  font-weight: 200 1000;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; line-height: 1.5; background: #fff; color: #222; }
+.page { max-width: 1100px; margin: 0 auto; padding: 16px; }
+h1 { font-size: 20px; margin: 0 0 4px; }
+h2 { font-size: 14px; margin: 26px 0 8px; text-transform: uppercase; letter-spacing: .04em; color: #556; }
+.sub { color: #666; margin: 0 0 12px; font-size: 13px; }
+.row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.chip {
+  font: inherit; font-size: 13px; padding: 4px 12px; border-radius: 999px;
+  border: 1px solid #cfd6df; background: #fff; cursor: pointer;
+}
+.chip:hover { background: #eef1f5; }
+.chip[aria-pressed=true] { background: #26a14b; border-color: #26a14b; color: #fff; }
+
+.setup {
+  border: 2px dashed #bda6ff; background: #f6f3ff; border-radius: 14px;
+  padding: 12px 16px; font-size: 13px; margin: 12px 0;
+}
+.setup h3 { margin: 0 0 6px; font-size: 14px; }
+.setup ol { margin: 0; padding-left: 20px; }
+.setup li { margin: 3px 0; }
+code, pre { font-family: "Source Code Pro", Consolas, monospace; font-size: 12px; }
+pre { background: #fff; border: 1px solid #e3e6ea; border-radius: 8px; padding: 6px 10px; margin: 4px 0; overflow-x: auto; }
+
+/* ---------- monster preview ---------- */
+.preview { display: flex; align-items: flex-end; gap: 6px; margin: 6px 0 4px; }
+#avatar { width: 130px; height: 130px; flex: none; }
+#avatar img { width: 100%; }
+.bubble {
+  position: relative; flex: 1; margin-bottom: 44px;
+  padding: 12px 19px; border-radius: 22px; border: 2px solid #26a14b;
+  font-family: "Nunito", Arial, sans-serif; font-size: 17px; font-weight: 600; line-height: 1.45;
+  background: linear-gradient(#e7f7e9, #caedce); color: #213c25;
+  filter: drop-shadow(0 4px 10px rgba(30, 40, 60, .10));
+  min-height: 52px;
+}
+.bubble .who { display: block; font-size: 12px; font-weight: 700; color: #26a14b; }
+.bubble .tail { position: absolute; left: -3px; bottom: 6px; width: 30px; height: 40px; overflow: visible; }
+.bubble .tail path { fill: #d4f0d7; stroke: #26a14b; stroke-width: 2px; stroke-linejoin: round; }
+.tutor-code { font-family: "Source Code Pro", monospace; font-weight: 700; color: #1a7a37; background: #e3f6e5; border-radius: .5em; padding: 0 .4em; margin: 0 3px; }
+
+/* ---------- candidates ---------- */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.card {
+  border: 2px solid #e3e6ea; border-radius: 14px; padding: 12px 14px; background: #fff;
+  font-size: 13px; display: flex; flex-direction: column; gap: 6px;
+}
+.card:has(input:checked) { border-color: #26a14b; box-shadow: 0 0 0 3px #caedce; }
+.card h3 { margin: 0; font-size: 15px; }
+.card p { margin: 0; color: #445; }
+.card .meta { font-size: 12px; color: #667; }
+.card .price { font-size: 12px; font-weight: 700; color: #1d6b2b; }
+.card .count { font-size: 12px; color: #9a4b00; }
+.card .actions { display: flex; gap: 8px; align-items: center; margin-top: auto; padding-top: 4px; }
+.pick { margin-left: auto; cursor: pointer; font-size: 12px; }
+.btn {
+  font: inherit; font-weight: 700; font-size: 13px; padding: 5px 13px; border-radius: 999px; cursor: pointer;
+  border: 2px solid #26a14b; background: #e7f7e9; color: #1d6b2b;
+}
+.btn:hover { background: #caedce; }
+.btn:disabled { opacity: .4; cursor: default; }
+
+/* ---------- grid of lines × voices ---------- */
+.grid-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e3e6ea; vertical-align: middle; }
+th { background: #f7f8fa; font-size: 12px; color: #556; }
+td.line { min-width: 260px; }
+td.line small { display: block; color: #889; font-size: 11px; }
+td.play { text-align: center; white-space: nowrap; }
+.play-one {
+  width: 38px; height: 38px; border-radius: 50%; cursor: pointer;
+  border: 2px solid #afe4b6; background: #fff; color: #26a14b; font-size: 14px;
+}
+.play-one:hover { background: #e7f7e9; }
+.play-one.playing { background: #26a14b; color: #fff; border-color: #26a14b; }
+.play-one:disabled { border-style: dashed; border-color: #d5d9df; color: #b6bcc4; cursor: default; background: #fff; }
+
+#choice {
+  position: sticky; bottom: 0; margin-top: 20px; padding: 10px 14px; border-radius: 12px 12px 0 0;
+  background: #213c25; color: #fff; font-size: 13px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+}
+#choice code { background: rgba(255,255,255,.14); padding: 1px 6px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<div class=page>
+  <h1>Cloud voices: ElevenLabs vs. Mistral</h1>
+  <p class=sub>The same lesson lines in English, Dutch and Hungarian, spoken by each candidate voice. The clips are made once on your computer with <code>npm run compare</code>. This page only plays those files, and the game never talks to these services.</p>
+
+  <div class=setup id=setup hidden>
+    <h3 id=setupTitle>No samples yet. Here's how to make them:</h3>
+    <ol>
+      <li>Make an <b>ElevenLabs</b> account at elevenlabs.io and create an API key (in your profile, under API keys).</li>
+      <li>Make a <b>Mistral</b> account at console.mistral.ai and create an API key (it may need billing set up).</li>
+      <li>Put both keys in <code>tools/voice/.env</code> (git ignores this file):
+        <pre>ELEVENLABS_API_KEY=...
+MISTRAL_API_KEY=...</pre></li>
+      <li>Optional, for "one cloned voice" on Mistral: save a short clip of a voice you have the rights to (for example you, doing a friendly monster voice, 10–30 seconds) as <code>tools/voice/ref/monster.mp3</code>.</li>
+      <li>Make the samples, then reload this page:
+        <pre>cd tools/voice
+npm run compare</pre></li>
+      <li>To try other voices: <code>npm run compare -- --voices elevenlabs --lang hu</code> lists voices. Put the one you like in <code>tools/voice/compare.json</code>, then run <code>npm run compare -- --only elevenlabs-v4 --force</code>.</li>
+    </ol>
+  </div>
+
+  <div class=row style="margin:10px 0">
+    <b style="font-size:13px;margin-right:4px">Language</b>
+    <div class=row id=langs></div>
+  </div>
+
+  <div class=preview>
+    <div id=avatar><img src=../i/monster2.png alt=""></div>
+    <div class=bubble><span class=who id=who>Press a ▶ to hear a voice</span><span id=bubbleText></span>
+      <svg class=tail viewBox="0 0 30 40" aria-hidden=true><path d="M30 8 C20 10 12 8 2 2 C8 14 16 26 30 30"/></svg>
+    </div>
+  </div>
+
+  <h2>Candidates</h2>
+  <div class=cards id=cards></div>
+
+  <h2>Line by line</h2>
+  <div class=grid-wrap><table id=grid></table></div>
+
+  <div id=choice>
+    <b>Your pick:</b> <span id=choiceName>nothing yet</span> <code id=choiceCfg></code>
+  </div>
+</div>
+
+<script src=../codemonster-animator.js></script>
+<script>
+(function () {
+  'use strict';
+  var data = null;
+  var lang = 'nl';
+  var LANG_NAMES = { en: 'English', nl: 'Nederlands', hu: 'Magyar', de: 'Deutsch', jp: '日本語' };
+
+  // ---------- monster ----------
+  var monster = null;
+  if (window.CodeMonsterAnimator && window.fetch) {
+    var avatar = document.getElementById('avatar');
+    var m = CodeMonsterAnimator.mount(avatar, { idle: 'breathing', src: '../i/monster2.svg' });
+    m.ready.then(function () { monster = m; var img = avatar.querySelector('img'); if (img) img.remove(); }, function () { m.destroy(); });
+  }
+
+  // ---------- one player; a queue for "play all" ----------
+  var audio = new Audio();
+  var queue = [], playingBtn = null;
+  function stop() {
+    queue = [];
+    audio.pause();
+    audio.onended = null;
+    mark(null);
+    if (monster) monster.setIdle('breathing');
+  }
+  function mark(btn) {
+    if (playingBtn) playingBtn.classList.remove('playing');
+    playingBtn = btn;
+    if (btn) btn.classList.add('playing');
+  }
+  function playItem(item) {
+    var c = data.candidates.find(function (x) { return x.id === item.cand; });
+    var line = data.lines[lang].find(function (l) { return l.key === item.key; });
+    document.getElementById('who').textContent = c.label;
+    document.getElementById('bubbleText').innerHTML = line.html;
+    audio.src = item.src;
+    audio.onended = function () {
+      if (queue.length) { playItem(queue.shift()); } else { stop(); }
+    };
+    mark(document.querySelector('[data-play="' + item.cand + '|' + item.key + '"]'));
+    if (monster) monster.setIdle('fidget');
+    audio.play().catch(function () { stop(); });
+  }
+  function play(items) {
+    stop();
+    queue = items.slice();
+    if (queue.length) playItem(queue.shift());
+  }
+  function itemsFor(cand, key) {
+    return data.lines[lang].filter(function (l) { return !key || l.key === key; }).map(function (l) {
+      var src = data.files[cand] && data.files[cand][lang + '-' + l.key];
+      return src && { cand: cand, key: l.key, src: src };
+    }).filter(Boolean);
+  }
+
+  // ---------- render ----------
+  function voiceText(c) {
+    if (c.refAudio) return 'cloned from ' + c.refAudio;
+    var v = typeof c.voice === 'object' ? c.voice[lang] : c.voice;
+    return 'voice ' + (v || 'none for this language');
+  }
+  function render() {
+    var lines = data.lines[lang] || [];
+    document.getElementById('cards').innerHTML = data.candidates.map(function (c) {
+      var n = itemsFor(c.id).length;
+      return '<div class=card>' +
+        '<h3>' + c.label + '</h3>' +
+        '<div class=meta>' + c.model + ' · ' + voiceText(c) + '</div>' +
+        '<p>' + c.notes + '</p>' +
+        '<div class=price>' + c.price + '</div>' +
+        (n < lines.length ? '<div class=count>' + n + ' of ' + lines.length + ' samples made</div>' : '') +
+        '<div class=actions><button class=btn data-all="' + c.id + '"' + (n ? '' : ' disabled') + '>▶ Play all</button>' +
+        '<label class=pick><input type=radio name=pick value="' + c.id + '"' + (picked === c.id ? ' checked' : '') + '> Pick this</label></div>' +
+        '</div>';
+    }).join('');
+    var head = '<tr><th>Line</th>' + data.candidates.map(function (c) { return '<th>' + c.label + '</th>'; }).join('') + '</tr>';
+    var rows = lines.map(function (l) {
+      return '<tr><td class=line>' + l.html + '<small>' + l.label + '</small></td>' +
+        data.candidates.map(function (c) {
+          var has = data.files[c.id] && data.files[c.id][lang + '-' + l.key];
+          return '<td class=play><button class=play-one data-play="' + c.id + '|' + l.key + '"' +
+            (has ? ' title="Play"' : ' disabled title="Not made yet"') + ' aria-label="Play ' + c.label + '">▶</button></td>';
+        }).join('') + '</tr>';
+    }).join('');
+    document.getElementById('grid').innerHTML = lines.length ? head + rows :
+      '<tr><td>No ' + LANG_NAMES[lang] + ' lesson text yet: run <code>npm run compare</code> once the translation is in.</td></tr>';
+  }
+
+  document.addEventListener('click', function (e) {
+    var one = e.target.closest('[data-play]');
+    if (one && !one.disabled) {
+      if (one === playingBtn) { stop(); return; }
+      var parts = one.dataset.play.split('|');
+      play(itemsFor(parts[0], parts[1]));
+    }
+    var all = e.target.closest('[data-all]');
+    if (all && !all.disabled) play(itemsFor(all.dataset.all));
+  });
+
+  var picked = null;
+  try { picked = localStorage.cloudVoicePick || null; } catch (e) {}
+  document.addEventListener('change', function (e) {
+    if (e.target.name !== 'pick') return;
+    picked = e.target.value;
+    try { localStorage.cloudVoicePick = picked; } catch (err) {}
+    showChoice();
+  });
+  function showChoice() {
+    var c = data && data.candidates.find(function (x) { return x.id === picked; });
+    document.getElementById('choiceName').textContent = c ? c.label : 'nothing yet';
+    document.getElementById('choiceCfg').textContent = c ? JSON.stringify({ id: c.id, model: c.model, voice: c.voice || c.refAudio }) : '';
+  }
+
+  function setLang(l) {
+    lang = l;
+    document.documentElement.lang = l;
+    document.querySelectorAll('#langs .chip').forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.lang === l); });
+    stop();
+    document.getElementById('who').textContent = 'Press a ▶ to hear a voice';
+    document.getElementById('bubbleText').innerHTML = '';
+    render();
+  }
+
+  // ---------- load the list of samples ----------
+  function start() {
+    data = window.VOICE_COMPARE;
+    var setup = document.getElementById('setup');
+    if (!data) {
+      setup.hidden = false;
+      document.getElementById('cards').innerHTML = '<p class=sub>The candidates appear here after the first <code>npm run compare</code>.</p>';
+      return;
+    }
+    var total = Object.keys(data.files).reduce(function (n, k) { return n + Object.keys(data.files[k]).length; }, 0);
+    if (!total) setup.hidden = false;
+    else if (total < data.candidates.length * data.languages.length * 5) {
+      setup.hidden = false;
+      document.getElementById('setupTitle').textContent = 'Some samples are missing. Add the missing key or clip and run it again:';
+    }
+    if (data.languages.indexOf(lang) < 0) lang = data.languages[0];
+    document.getElementById('langs').innerHTML = data.languages.map(function (l) {
+      return '<button class=chip data-lang=' + l + '>' + (LANG_NAMES[l] || l) + '</button>';
+    }).join('');
+    document.getElementById('langs').onclick = function (e) {
+      var b = e.target.closest('[data-lang]');
+      if (b) setLang(b.dataset.lang);
+    };
+    setLang(lang);
+    showChoice();
+  }
+  var s = document.createElement('script');
+  s.src = 'voice-compare/manifest.js?' + Date.now();
+  s.onload = start;
+  s.onerror = start;
+  document.body.appendChild(s);
+})();
+</script>
+</body>
+</html>
