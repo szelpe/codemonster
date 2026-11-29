@@ -1,0 +1,13 @@
+{
+  "name": "monster-voice",
+  "private": true,
+  "type": "module",
+  "description": "Record the monster's voice for the lesson bubbles with Kokoro",
+  "scripts": {
+    "record": "node record.mjs",
+    "check": "node record.mjs --check"
+  },
+  "dependencies": {
+    "kokoro-js": "1.2.1"
+  }
+}

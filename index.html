@@ -41,6 +41,13 @@
 	 <div class="jp-flag-holder" onclick="language='jp'; initLesson();">
 	  <div class="jp-flag"></div>
 	 </div>
+	 <button id=sound-toggle type=button aria-pressed=true title="Monster's voice on/off" aria-label="Monster's voice">
+	  <svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.2 stroke-linecap=round stroke-linejoin=round aria-hidden=true>
+		<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill=currentColor stroke-width=1.6 />
+		<path class=sound-on d="M15.5 9.2a4 4 0 0 1 0 5.6M18.3 6.5a8 8 0 0 1 0 11" />
+		<path class=sound-off d="M16 9.5l5 5M21 9.5l-5 5" />
+	  </svg>
+	 </button>
 	</div>
 
 	<div class=not-selectable unselectable=on id=tutor>
@@ -48,6 +55,13 @@
 	  <div id=tutor-talk unselectable=on>
 		<div class="bubble lesson" id=tutor-bubble unselectable=on>
 		  <p unselectable=on id=tutor-message> </p>
+		  <button id=speak-button type=button title="Say it again" aria-label="Say it again">
+			<span><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.4 stroke-linecap=round stroke-linejoin=round aria-hidden=true>
+			  <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill=currentColor stroke-width=1.8 />
+			  <path class="wave wave1" d="M15.5 9.2a4 4 0 0 1 0 5.6" />
+			  <path class="wave wave2" d="M18.3 6.5a8 8 0 0 1 0 11" />
+			</svg></span>
+		  </button>
 		  <svg class=tail viewBox="0 0 60 40" aria-hidden=true><path d="M10 0 C12 14 8 22 0 30 C14 28 26 18 34 0"/></svg>
 		</div>
 	  </div>
@@ -332,6 +346,8 @@
 	<script type="text/javascript" src=codemonster-lessons.js></script>
 	<script type="text/javascript" src="codemonster-i18n.js"></script>
 	<script type="text/javascript" src=codemonster-animator.js></script>
+	<script type="text/javascript" src=codemonster-voice.js></script>
+	<script type="text/javascript" src=audio/en/clips.js></script>
 	<script type="text/javascript" src=codemonster.js></script>
 
   </body>

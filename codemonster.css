@@ -271,6 +271,115 @@ progress[value]::-moz-progress-bar {
 	color: #624da4;
 }
 
+/* The speaker button: a soft round badge tucked into the lesson bubble's
+   corner that says the bubble again. The circle is 32px; the padding
+   makes the tap target 44px. It only shows when there is a recording. */
+#speak-button {
+	display: none;
+	position: absolute;
+	top: 0;
+	right: 0;
+	width: 44px;
+	height: 44px;
+	padding: 6px;
+	border: 0;
+	background: none;
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+}
+#tutor-bubble.has-voice {
+	padding-right: 46px;
+}
+#tutor-bubble.has-voice #speak-button {
+	display: block;
+}
+#speak-button span {
+	display: grid;
+	place-items: center;
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	background: #fff;
+	color: #26a14b;
+	box-shadow: inset 0 0 0 2px #afe4b6, 0 2px 4px rgba(30, 60, 40, .12);
+	transition: transform .15s;
+}
+#speak-button:hover span {
+	transform: scale(1.08);
+}
+#speak-button:active span {
+	transform: scale(.94);
+}
+#speak-button:focus-visible span {
+	outline: 2px dashed #26a14b;
+	outline-offset: 2px;
+}
+#speak-button svg {
+	width: 19px;
+	height: 19px;
+}
+#speak-button .wave {
+	opacity: .35;
+}
+#tutor-bubble.speaking #speak-button .wave {
+	animation: speak-wave .8s ease-in-out infinite;
+}
+#tutor-bubble.speaking #speak-button .wave2 {
+	animation-delay: .2s;
+}
+/* The browser blocked the first words: bob gently to invite a tap */
+#speak-button.invite span {
+	animation: speak-invite 1.4s ease-in-out infinite;
+}
+@keyframes speak-wave {
+	50% { opacity: 1; }
+}
+@keyframes speak-invite {
+	0%, 100% { transform: scale(1); }
+	50% { transform: scale(1.14); box-shadow: inset 0 0 0 2px #26a14b, 0 0 0 5px rgba(38, 161, 75, .18); }
+}
+@media (prefers-reduced-motion: reduce) {
+	#tutor-bubble.speaking #speak-button .wave, #speak-button.invite span {
+		animation: none;
+	}
+	#speak-button.invite span {
+		box-shadow: inset 0 0 0 2px #26a14b;
+	}
+}
+
+/* Turns the monster's voice on and off, next to the language flags */
+#sound-toggle {
+	position: absolute;
+	right: 112px;
+	margin-top: -6px;
+	width: 26px;
+	height: 26px;
+	padding: 3px;
+	border: 0;
+	border-radius: 50%;
+	background: none;
+	color: #26a14b;
+	cursor: pointer;
+}
+#sound-toggle:hover {
+	background: #e7f7e9;
+}
+#sound-toggle svg {
+	display: block;
+	width: 20px;
+	height: 20px;
+}
+#sound-toggle .sound-off,
+#sound-toggle[aria-pressed=false] .sound-on {
+	display: none;
+}
+#sound-toggle[aria-pressed=false] {
+	color: #999;
+}
+#sound-toggle[aria-pressed=false] .sound-off {
+	display: inline;
+}
+
 /* The typo hint (and cheer) floats in the space under the lesson bubble,
    so nothing on the page moves when it appears. */
 #error-hint {

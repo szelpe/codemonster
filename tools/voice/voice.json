@@ -1,0 +1,7 @@
+{
+  "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+  "dtype": "q8",
+  "voice": "am_santa",
+  "speed": 0.85,
+  "bitrate": "24k"
+}

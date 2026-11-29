@@ -53,6 +53,69 @@ if (window.CodeMonsterAnimator && window.fetch && window.Promise) {
 	});
 }
 
+// The monster's voice: he reads the lesson bubble out loud from recorded
+// clips (see codemonster-voice.js and AGENTS.md). The speaker button in the
+// bubble says it again, and the button by the flags turns his voice off.
+var voiceMuted = false;
+try { voiceMuted = window.localStorage.codeMonsterMuted === '1'; } catch (e) {}
+var speakButton = $('#speak-button');
+var soundToggle = $('#sound-toggle');
+// The pieces of HTML in the lesson bubble right now (the lesson, maybe a congrats)
+var spokenLines = [];
+var monsterTalking = false;
+
+function voiceTalking(on) {
+	$('#tutor-bubble').toggleClass('speaking', on);
+	if (!monster) { return; }
+	if (on && !monsterTalking) {
+		monsterTalking = true;
+		monster.play('fidget', { duration: Infinity }).then(function() { monsterTalking = false; });
+	} else if (!on && monsterTalking) {
+		monster.stop();
+	}
+}
+
+function updateSpeakButton() {
+	var canSpeak = !voiceMuted && window.CodeMonsterVoice &&
+		spokenLines.some(function(line) { return CodeMonsterVoice.hasClip(language, line); });
+	$('#tutor-bubble').toggleClass('has-voice', !!canSpeak);
+	soundToggle.attr('aria-pressed', String(!voiceMuted));
+}
+
+// Says these lines (all of them, or only the new one), stopping whatever
+// he was saying. Never waits: the audio plays in the background.
+function sayLines(lines) {
+	updateSpeakButton();
+	if (!window.CodeMonsterVoice) { return; }
+	if (voiceMuted) { CodeMonsterVoice.stop(); return; }
+	speakButton.removeClass('invite');
+	CodeMonsterVoice.say(language, lines, {
+		onStart: function() { voiceTalking(true); },
+		onEnd: function() { voiceTalking(false); },
+		// The browser wants a click before any sound. The speaker button
+		// gently bobs to show he has something to say.
+		onBlocked: function() { speakButton.addClass('invite'); }
+	});
+}
+
+// The speaker button sits inside the bubble, and a click on the bubble
+// goes to the next lesson, so keep the click to ourselves.
+speakButton.mousedown(function(e) { e.stopPropagation(); });
+speakButton.click(function(e) {
+	e.stopPropagation();
+	if ($('#tutor-bubble').hasClass('speaking')) {
+		CodeMonsterVoice.stop();
+	} else {
+		sayLines(spokenLines);
+	}
+});
+
+soundToggle.click(function() {
+	voiceMuted = !voiceMuted;
+	try { window.localStorage.codeMonsterMuted = voiceMuted ? '1' : '0'; } catch (e) {}
+	sayLines(voiceMuted ? [] : spokenLines);
+});
+
 // Errors: when the code has a typo, the monster gently points it out in a
 // little bubble of his own, and puts a dot next to the line number.
 var errorHint = $('#error-hint');
@@ -206,6 +269,8 @@ function updatePreview(fromTyping) {
 				// is to pull this feature entirely, as it is barely
 				// used and probably not worth the complexity.
 				changeTutorMessage(message + " " + congrats);
+				spokenLines.push(congrats);
+				sayLines([congrats]);
 			}
 		}
 	}
@@ -458,6 +523,12 @@ function initLesson() {
 	var lesson = lessons[currentLesson];
 
 	changeTutorMessage(lesson.message[language]);
+	spokenLines = [lesson.message[language]];
+	sayLines(spokenLines);
+	var nextOne = lessons[currentLesson + 1];
+	if (nextOne && window.CodeMonsterVoice) {
+		CodeMonsterVoice.preload(language, nextOne.message[language]);
+	}
 	if (lesson.lessonSection != null) {
 		changeLessonSection(lesson.lessonSection);
 	}
