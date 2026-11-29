@@ -3486,9 +3486,9 @@ var lessons =
       nl: "Eén ding is hier nieuw.  Als de doos kijkt of hij van het scherm af is, zie je iets wat je nog niet eerder hebt gezien,<span class=tutor-code>||</span>"
     },
     lessonSection: {
-      en: "Bitwise Operators (And and Or)",
-      de: "Bit Operatoren (Und (and) und Oder (or))",
-      jp: "ビット演算 (AndとOr)",
+      en: "Logical Operators (And and Or)",
+      de: "Logische Operatoren (Und (and) und Oder (or))",
+      jp: "論理演算 (AndとOr)",
       hu: "Logikai műveletek (és, vagy)",
       nl: "Logische operatoren (en, of)"
     }
