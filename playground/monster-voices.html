@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang=en>
+<head>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width, initial-scale=1">
+<title>Monster Voice Playground</title>
+<link rel=icon type="image/png" href=../i/favicon.png>
+<style>
+@font-face {
+  font-family: "Nunito";
+  src: url(../fonts/nunito-latin.woff2) format("woff2");
+  font-weight: 200 1000;
+}
+@font-face {
+  font-family: "Source Code Pro";
+  src: url(../fonts/source-code-pro-latin-700.woff2) format("woff2");
+  font-weight: 700;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
+  background: #fff;
+  color: #222;
+}
+.layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 16px;
+  justify-content: center;
+  align-items: flex-start;
+}
+h1 { font-size: 18px; margin: 0 0 4px; }
+h2 { font-size: 14px; margin: 26px 0 8px; text-transform: uppercase; letter-spacing: .04em; color: #556; }
+.sub { color: #666; margin: 0 0 12px; font-size: 13px; }
+
+/* ---------- controls ---------- */
+.controls {
+  width: 320px;
+  flex: none;
+  font-size: 13px;
+  background: #f7f8fa;
+  border: 1px solid #e3e6ea;
+  border-radius: 12px;
+  padding: 14px 16px;
+  position: sticky;
+  top: 16px;
+}
+@media (max-width: 1180px) { .controls { position: static; } }
+.controls fieldset { border: 0; padding: 0; margin: 0 0 14px; }
+.controls legend { font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #556; margin-bottom: 6px; }
+.row { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip {
+  font: inherit; font-size: 12px;
+  padding: 4px 10px; border-radius: 999px;
+  border: 1px solid #cfd6df; background: #fff; cursor: pointer;
+}
+.chip:hover { background: #eef1f5; }
+.chip[aria-pressed=true] { background: #26a14b; border-color: #26a14b; color: #fff; }
+select, textarea, input[type=range] { width: 100%; font: inherit; }
+textarea { min-height: 56px; border-radius: 8px; border: 1px solid #cfd6df; padding: 6px 8px; resize: vertical; }
+.check { display: block; margin: 4px 0; cursor: pointer; }
+.note { font-size: 12px; color: #667; margin: 6px 0 0; }
+.warn { color: #9a4b00; }
+
+/* ---------- preview: monster + lesson bubble ---------- */
+.main { width: 820px; max-width: 100%; }
+.preview {
+  display: flex; align-items: flex-end; gap: 6px;
+  padding: 8px 0 14px;
+}
+#avatar { width: 170px; height: 170px; flex: none; }
+#avatar img { width: 100%; }
+.bubble {
+  position: relative;
+  flex: 1;
+  margin-bottom: 70px;
+  padding: 12px 56px 12px 19px;
+  border-radius: 22px;
+  border: 2px solid #26a14b;
+  font-family: "Nunito", Arial, sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.45;
+  background: linear-gradient(#e7f7e9, #caedce);
+  color: #213c25;
+  filter: drop-shadow(0 4px 10px rgba(30, 40, 60, .10));
+}
+.bubble .tail {
+  position: absolute; left: -3px; bottom: 6px; width: 30px; height: 40px;
+  overflow: visible; pointer-events: none;
+}
+.bubble .tail path { fill: #d4f0d7; stroke: #26a14b; stroke-width: 2px; stroke-linejoin: round; stroke-linecap: round; }
+.tutor-code, .bubble code {
+  display: inline-block; min-width: 1.6em; margin: 0 3px; padding: 0 .4em;
+  border-radius: .5em;
+  font-family: "Source Code Pro", "Courier New", monospace; font-size: .95em; font-weight: 700;
+  line-height: 1.35; text-align: center; white-space: nowrap;
+  color: #1a7a37; background: #e3f6e5; box-shadow: inset 0 0 0 1.5px #afe4b6;
+}
+
+/* The speaker button: a soft round badge tucked into the bubble's corner.
+   The visible circle is 34px; the padding makes the tap target 46px. */
+.speak-btn {
+  position: absolute; top: 2px; right: 2px;
+  width: 46px; height: 46px; padding: 6px;
+  border: 0; background: none; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.speak-btn span {
+  display: grid; place-items: center;
+  width: 34px; height: 34px; border-radius: 50%;
+  background: #fff; color: #26a14b;
+  box-shadow: inset 0 0 0 2px #afe4b6, 0 2px 4px rgba(30, 60, 40, .12);
+  transition: transform .15s;
+}
+.speak-btn:hover span { transform: scale(1.08); }
+.speak-btn:active span { transform: scale(.94); }
+.speak-btn:focus-visible span { outline: 2px dashed #26a14b; outline-offset: 2px; }
+.speak-btn svg { width: 20px; height: 20px; }
+.speak-btn .wave { opacity: .35; }
+.speaking .speak-btn .wave { animation: wave .8s ease-in-out infinite; }
+.speaking .speak-btn .wave2 { animation-delay: .2s; }
+@keyframes wave { 50% { opacity: 1; } }
+
+/* ---------- candidate cards ---------- */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.card {
+  position: relative;
+  border: 2px solid #e3e6ea; border-radius: 14px; padding: 12px 14px 12px;
+  background: #fff; font-size: 13px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.card:has(input[name=pick]:checked) { border-color: #26a14b; box-shadow: 0 0 0 3px #caedce; }
+.card h3 { margin: 0; font-size: 15px; }
+.card p { margin: 0; color: #445; }
+.card.info { background: #fafbfc; }
+.badges { display: flex; flex-wrap: wrap; gap: 4px; }
+.badge { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: #eef1f5; color: #334; white-space: nowrap; }
+.badge.good { background: #dff3e3; color: #1d6b2b; }
+.badge.meh  { background: #fff2d6; color: #7a5200; }
+.badge.bad  { background: #ffe1dc; color: #9a2412; }
+.card .actions { display: flex; gap: 8px; align-items: center; margin-top: auto; padding-top: 4px; }
+.play {
+  font: inherit; font-weight: 700; font-size: 13px;
+  padding: 6px 14px; border-radius: 999px; cursor: pointer;
+  border: 2px solid #26a14b; background: #e7f7e9; color: #1d6b2b;
+}
+.play:hover { background: #caedce; }
+.play:disabled { opacity: .45; cursor: default; }
+.pick { margin-left: auto; cursor: pointer; font-size: 12px; }
+.sliders label { display: block; font-size: 12px; color: #556; }
+.fx-only { font-size: 11px; color: #9a4b00; }
+
+table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #e3e6ea; vertical-align: top; }
+th { background: #f7f8fa; font-size: 11.5px; text-transform: uppercase; letter-spacing: .03em; color: #556; }
+
+#choice {
+  position: sticky; bottom: 0;
+  margin-top: 20px; padding: 10px 14px; border-radius: 12px 12px 0 0;
+  background: #213c25; color: #fff; font-size: 13px;
+  display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+}
+#choice code { background: rgba(255,255,255,.14); padding: 1px 6px; border-radius: 6px; font-size: 12px; }
+#choice button { font: inherit; font-size: 12px; border-radius: 999px; border: 0; padding: 4px 12px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class=layout>
+
+<div class=controls>
+  <h1>Monster voices</h1>
+  <p class=sub>Hear the monster say real lesson lines in a few different voices, then pick one at the bottom.</p>
+
+  <fieldset>
+    <legend>Language</legend>
+    <div class=row id=langs>
+      <button class=chip data-lang=en aria-pressed=true>English</button>
+      <button class=chip data-lang=de aria-pressed=false>Deutsch</button>
+      <button class=chip data-lang=jp aria-pressed=false>日本語</button>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Line</legend>
+    <div class=row id=lines></div>
+    <p class=note>These are the real lines from the lessons and the hint bubble.</p>
+  </fieldset>
+
+  <fieldset>
+    <legend>What the monster reads out</legend>
+    <textarea id=spoken></textarea>
+    <p class=note>HTML is taken out and code chips are read out as words (<code>fillRect()</code> → "fill rect", <code>(</code> → "open bracket"). Change it to try any words.</p>
+  </fieldset>
+
+  <fieldset>
+    <legend>Browser voice</legend>
+    <select id=voice></select>
+    <label class=check><input type=checkbox id=localOnly checked> Only voices on this computer</label>
+    <p class=note id=voiceNote></p>
+  </fieldset>
+
+  <fieldset>
+    <legend>While he talks</legend>
+    <label class=check><input type=checkbox id=wiggle checked> Monster wiggles his ears</label>
+  </fieldset>
+</div>
+
+<div class=main>
+  <div class=preview>
+    <div id=avatar><img src=../i/monster2.png alt=""></div>
+    <div class=bubble id=bubble>
+      <p id=bubbleText></p>
+      <button class=speak-btn id=speakBtn aria-label="Say it again" title="Say it again">
+        <span><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.4 stroke-linecap=round stroke-linejoin=round aria-hidden=true>
+          <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill=currentColor stroke-width=1.8 />
+          <path class="wave wave1" d="M15.5 9.2a4 4 0 0 1 0 5.6" />
+          <path class="wave wave2" d="M18.3 6.5a8 8 0 0 1 0 11" />
+        </svg></span>
+      </button>
+      <svg class=tail viewBox="0 0 30 40" aria-hidden=true><path d="M30 8 C20 10 12 8 2 2 C8 14 16 26 30 30"/></svg>
+    </div>
+  </div>
+  <p class=note style="margin:0 0 24px">The round speaker button in the corner is a preview of the replay button for the game's bubbles. It plays the voice you picked.</p>
+
+  <h2>1 · Browser voice (Web Speech API): free, works offline</h2>
+  <p class=sub>The browser speaks the text itself, so there are no files and no cost, and it works in all three languages. It sounds like whatever voice the computer has, and you can only change pitch and speed. Effects like echo or wobble can't be added, because browsers don't let a page get at this sound.</p>
+  <div class=cards id=speechCards></div>
+
+  <h2>2 · Recorded clips + monster effects (Web Audio)</h2>
+  <p class=sub>Every line is turned into a small audio file once, before release, and the page adds monster effects while it plays. Works offline, sends nothing anywhere, and sounds the same on every computer. These samples use the plain Windows voice, so they're <b>English only</b>. A nicer voice (cloud or Piper, below) would go in its place. Recording all lines once ≈ 102,000 characters (en + de + jp).</p>
+  <div class=cards id=fxCards></div>
+
+  <h2>3 · Where the recordings could come from (no samples here)</h2>
+  <p class=sub>To hear these, you'd need an account and a key, so there are no samples on this page. Prices are for recording the whole game (≈ 102k characters) <b>once</b>, before release. Check each price page before you pay.</p>
+  <table>
+    <thead><tr><th>Option</th><th>Price</th><th>Recording all lines once</th><th>Offline · privacy</th></tr></thead>
+    <tbody>
+      <tr><td><b>Google Cloud TTS</b><br>Standard / WaveNet, Neural2, Chirp 3 HD</td><td>$4 / $16 / $30 per 1M chars; first 4M (Std/WaveNet) or 1M (Chirp HD) chars a month free</td><td>Free (inside the free tier) · ≤ $3</td><td rowspan=4><span class="badge good">offline if recorded before release</span> <span class="badge good">kids' data never leaves the page</span><br>Only you send text, once, when you make the files. German and Japanese voices are good on all four.</td></tr>
+      <tr><td><b>Azure Speech</b><br>Neural voices</td><td>About $15–16 per 1M (their page didn't show the price when I checked); 0.5M chars a month free</td><td>Free (inside the free tier)</td></tr>
+      <tr><td><b>Amazon Polly</b><br>Standard / Neural</td><td>About $4 / $16 per 1M (from memory, not checked); free tier for the first 12 months</td><td>Free · ≤ $2</td></tr>
+      <tr><td><b>ElevenLabs</b><br>most "character" voices, can design a monster voice</td><td>About $40–80 per 1M; sold as monthly plans</td><td>About $5–8, or one month of a small plan</td></tr>
+      <tr><td><b>Piper / Kokoro</b><br>free voices that run on your own computer</td><td>Free, open source</td><td>Free: record the files on your own PC with Piper</td><td><span class="badge good">offline</span> <span class="badge good">private</span> Has German (Thorsten) voices; Japanese only in the piper-plus version. Running it <i>live</i> in the page would mean downloading 20–80 MB per voice, which is too heavy.</td></tr>
+      <tr><td><b>Any cloud voice, called live</b><br>(asking the server every time a bubble appears)</td><td>Same per-character price, paid every time a kid plays</td><td>n/a</td><td><span class="badge bad">⚠ sends lesson text and the kid's typo hints (bits of their own code) to a server</span> <span class="badge bad">breaks offline</span> <span class="badge bad">needs an API key in the page, or a server in between</span> <b>Not recommended.</b></td></tr>
+    </tbody>
+  </table>
+  <p class=note>Only the hint bubbles are a problem for recordings: they have the kid's own code in them (<code>{0}</code> is a word they typed). Each opener and each sentence can be recorded on its own, but a typed word like <code>fillRec</code> can't be recorded ahead of time. Those few hints could use the browser voice as a fallback.</p>
+
+  <div id=choice>
+    <b>Your pick:</b> <span id=choiceName>nothing yet</span>
+    <code id=choiceCfg></code>
+    <button id=copyCfg>Copy</button>
+  </div>
+</div>
+</div>
+
+<script src=../codemonster-lessons.js></script>
+<script src=../codemonster-i18n.js></script>
+<script src=../codemonster-animator.js></script>
+<script>
+(function () {
+  'use strict';
+
+  var lang = 'en';
+  var lineId = 'hello';
+  var synth = window.speechSynthesis;
+
+  // ---------- the lines ----------
+  function hintLine(l) {
+    var h = errorHintMessages[l];
+    var t = function (s) { return '<code>' + s + '</code>'; };
+    return h.openers[0] + ' ' + h.parens.replace('{0}', t('(')).replace('{1}', t(')'));
+  }
+  var LINES = [
+    { id: 'hello', label: 'Hello', html: function (l) { return lessons[0].message[l]; } },
+    { id: 'fillrect', label: 'fillRect', html: function (l) { return lessons[3].message[l]; } },
+    { id: 'twoboxes', label: 'Two boxes', html: function (l) { return lessons[20].message[l]; } },
+    { id: 'offset', label: 'offset', html: function (l) { return lessons[60].message[l]; } },
+    { id: 'hint', label: 'Typo hint', html: hintLine },
+    { id: 'cheer', label: 'Cheer', html: function (l) { return errorHintMessages[l].cheers[0]; } },
+  ];
+  function lineById(id) { return LINES.filter(function (x) { return x.id === id; })[0]; }
+
+  // ---------- turning bubble HTML into words to say ----------
+  var SYMBOLS = {
+    en: { '(': 'open bracket', ')': 'close bracket', '{': 'curly bracket', '}': 'closing curly bracket', ';': 'semicolon', '"': 'quote mark', "'": 'quote mark', ',': 'comma', '.': 'dot', '=': 'equals', '+': 'plus', '[': 'square bracket', ']': 'closing square bracket' },
+    de: { '(': 'Klammer auf', ')': 'Klammer zu', '{': 'geschweifte Klammer auf', '}': 'geschweifte Klammer zu', ';': 'Strichpunkt', '"': 'Anführungszeichen', "'": 'Anführungszeichen', ',': 'Komma', '.': 'Punkt', '=': 'ist gleich', '+': 'plus', '[': 'eckige Klammer auf', ']': 'eckige Klammer zu' },
+    jp: { '(': 'かっこ', ')': 'かっことじ', '{': 'なみかっこ', '}': 'なみかっことじ', ';': 'セミコロン', '"': 'ダブルクォート', "'": 'クォート', ',': 'カンマ', '.': 'ドット', '=': 'イコール', '+': 'プラス', '[': 'かくかっこ', ']': 'かくかっことじ' },
+  };
+  function sayCode(code, l) {
+    code = code.trim();
+    if (SYMBOLS[l][code]) return SYMBOLS[l][code];
+    return code
+      .replace(/\(\)$/, '')                       // fillRect() -> fillRect
+      .replace(/([a-z])([A-Z])/g, '$1 $2')        // fillRect -> fill Rect
+      .replace(/[._]/g, ' ')
+      .toLowerCase();
+  }
+  function speakable(html, l) {
+    var div = document.createElement('div');
+    div.innerHTML = html;
+    Array.prototype.forEach.call(div.querySelectorAll('.tutor-code, code'), function (el) {
+      el.replaceWith(' ' + sayCode(el.textContent, l) + ' ');
+    });
+    Array.prototype.forEach.call(div.querySelectorAll('br'), function (el) { el.replaceWith(' '); });
+    return div.textContent
+      .replace(/[()（）]/g, ' ')
+      .replace(/[★…]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  // ---------- monster ----------
+  var monster = null;
+  if (window.CodeMonsterAnimator && window.fetch && window.Promise) {
+    var avatar = document.getElementById('avatar');
+    var m = CodeMonsterAnimator.mount(avatar, { idle: 'breathing', src: '../i/monster2.svg' });
+    m.ready.then(function () { monster = m; avatar.querySelector('img') && avatar.querySelector('img').remove(); },
+      function () { m.destroy(); });
+  }
+  var bubble = document.getElementById('bubble');
+  function talking(on) {
+    bubble.classList.toggle('speaking', on);
+    if (monster && document.getElementById('wiggle').checked) monster.setIdle(on ? 'fidget' : 'breathing');
+  }
+
+  // ---------- browser voices ----------
+  var BCP = { en: 'en', de: 'de', jp: 'ja' };
+  var voiceSel = document.getElementById('voice');
+  var voiceNote = document.getElementById('voiceNote');
+  var localOnly = document.getElementById('localOnly');
+  function voicesFor(l) {
+    return synth ? synth.getVoices().filter(function (v) {
+      return v.lang.replace('_', '-').toLowerCase().indexOf(BCP[l]) === 0;
+    }) : [];
+  }
+  function fillVoices() {
+    var all = voicesFor(lang);
+    var list = localOnly.checked ? all.filter(function (v) { return v.localService; }) : all;
+    var keep = voiceSel.value;
+    voiceSel.innerHTML = '';
+    list.forEach(function (v) {
+      var o = document.createElement('option');
+      o.value = v.voiceURI;
+      o.textContent = (v.localService ? '' : '☁ ') + v.name + ' (' + v.lang + ')';
+      voiceSel.appendChild(o);
+    });
+    if (keep && list.some(function (v) { return v.voiceURI === keep; })) voiceSel.value = keep;
+    var online = all.length - all.filter(function (v) { return v.localService; }).length;
+    if (!synth) {
+      voiceNote.innerHTML = '<span class=warn>This browser can\'t speak.</span>';
+    } else if (!list.length) {
+      voiceNote.innerHTML = '<span class=warn>No ' + (localOnly.checked ? 'on-device ' : '') + 'voice for this language here.</span> ' +
+        (online && localOnly.checked ? 'There are ' + online + ' online ones (untick the box to try them).' :
+          'The game would speak a voice in another language, or stay quiet.');
+    } else {
+      voiceNote.innerHTML = online ? '☁ = an online voice: the browser sends the words to Google or Microsoft to speak them. ' +
+        (localOnly.checked ? online + ' hidden.' : '<span class=warn>Don\'t use these in the game.</span>') : 'All voices here run on this computer.';
+    }
+  }
+  if (synth) {
+    fillVoices();
+    synth.addEventListener ? synth.addEventListener('voiceschanged', fillVoices) : (synth.onvoiceschanged = fillVoices);
+  }
+  localOnly.onchange = fillVoices;
+  function currentVoice() {
+    var uri = voiceSel.value;
+    return synth.getVoices().filter(function (v) { return v.voiceURI === uri; })[0] || null;
+  }
+
+  // ---------- one player for everything: new speech stops the old ----------
+  // `gen` makes late end/error events from stopped speech harmless
+  var audioCtx = null, current = null, gen = 0;
+  function stopAll() {
+    gen++;
+    if (synth) synth.cancel();
+    if (current) { try { current.stop(); } catch (e) {} current = null; }
+    talking(false);
+  }
+
+  function speakWeb(text, opts) {
+    stopAll();
+    if (!synth || !text) return;
+    // Sing-song splits the line into phrases and moves the pitch up and down
+    var parts = opts.singsong ? text.split(/(?<=[.!?,。、！？])\s*/).filter(Boolean) : [text];
+    var voice = currentVoice(), mine = gen;
+    parts.forEach(function (p, i) {
+      var u = new SpeechSynthesisUtterance(p);
+      if (voice) { u.voice = voice; u.lang = voice.lang; } else { u.lang = BCP[lang]; }
+      u.pitch = opts.singsong ? (i % 2 ? opts.pitch * 0.75 : opts.pitch * 1.25) : opts.pitch;
+      u.rate = opts.rate;
+      if (i === 0) u.onstart = function () { if (mine === gen) talking(true); };
+      if (i === parts.length - 1) { u.onend = u.onerror = function () { if (mine === gen) talking(false); }; }
+      synth.speak(u);
+    });
+  }
+
+  // Web Audio: play a clip through a little chain of monster effects
+  var buffers = {};
+  function loadClip(id) {
+    if (!buffers[id]) {
+      buffers[id] = fetch('voice-samples/' + id + '.mp3')
+        .then(function (r) { return r.arrayBuffer(); })
+        .then(function (b) { return audioCtx.decodeAudioData(b); });
+    }
+    return buffers[id];
+  }
+  function impulse(ctx, seconds, decay) {
+    var len = ctx.sampleRate * seconds, buf = ctx.createBuffer(2, len, ctx.sampleRate);
+    for (var c = 0; c < 2; c++) {
+      var d = buf.getChannelData(c);
+      for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay);
+    }
+    return buf;
+  }
+  function playFx(fx) {
+    stopAll();
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    audioCtx.resume();
+    var id = lineId, mine = gen;
+    loadClip(id).then(function (buf) {
+      if (mine !== gen) return;
+      var ctx = audioCtx;
+      var src = ctx.createBufferSource();
+      src.buffer = buf;
+      src.playbackRate.value = fx.rate;      // lower = deeper and slower, higher = squeakier
+      var out = ctx.createGain();
+      out.gain.value = fx.gain || 1;
+      var node = src;
+      var extra = [];
+
+      if (fx.vibrato) {                      // wobbly pitch: a delay whose length swings
+        var delay = ctx.createDelay(0.05);
+        delay.delayTime.value = 0.008;
+        var lfo = ctx.createOscillator(), depth = ctx.createGain();
+        lfo.frequency.value = fx.vibrato.speed;
+        depth.gain.value = fx.vibrato.depth;
+        lfo.connect(depth).connect(delay.delayTime);
+        lfo.start();
+        extra.push(lfo);
+        node.connect(delay);
+        node = delay;
+      }
+      if (fx.ring) {                         // robot buzz, mixed in gently
+        var dry = ctx.createGain(), wet = ctx.createGain(), mod = ctx.createGain(), osc = ctx.createOscillator();
+        var sum = ctx.createGain();
+        dry.gain.value = 1 - fx.ring.mix;
+        wet.gain.value = fx.ring.mix;
+        mod.gain.value = 0;
+        osc.frequency.value = fx.ring.freq;
+        osc.connect(mod.gain);
+        osc.start();
+        extra.push(osc);
+        node.connect(dry).connect(sum);
+        node.connect(mod).connect(wet).connect(sum);
+        node = sum;
+      }
+      if (fx.warm) {                         // soften the top so it's never harsh
+        var lp = ctx.createBiquadFilter();
+        lp.type = 'lowpass'; lp.frequency.value = fx.warm;
+        node.connect(lp); node = lp;
+      }
+      if (fx.reverb) {                       // a little cave around him
+        var conv = ctx.createConvolver(), wetR = ctx.createGain(), dryR = ctx.createGain(), mix = ctx.createGain();
+        conv.buffer = impulse(ctx, fx.reverb.size, 3);
+        wetR.gain.value = fx.reverb.mix; dryR.gain.value = 1;
+        node.connect(dryR).connect(mix);
+        node.connect(conv).connect(wetR).connect(mix);
+        node = mix;
+      }
+      node.connect(out).connect(ctx.destination);
+
+      src.onended = function () {
+        extra.forEach(function (o) { try { o.stop(); } catch (e) {} });
+        if (current && current.src === src) { current = null; talking(false); }
+      };
+      current = { src: src, stop: function () { src.stop(); extra.forEach(function (o) { o.stop(); }); } };
+      talking(true);
+      src.start();
+    });
+  }
+
+  // ---------- candidates ----------
+  var SPEECH = [
+    { id: 'plain', name: 'Plain voice', desc: 'The computer\'s voice as it is, to compare with.', pitch: 1, rate: 1 },
+    { id: 'big', name: 'Big friendly monster', desc: 'Deep and a little slow. A cuddly giant.', pitch: 0.5, rate: 0.85 },
+    { id: 'little', name: 'Little giggly monster', desc: 'High and bright, like a small excited monster.', pitch: 1.7, rate: 1.05 },
+    { id: 'singsong', name: 'Sing-song monster', desc: 'The voice goes up and down from phrase to phrase, playful and bouncy.', pitch: 1.2, rate: 0.95, singsong: true },
+    { id: 'custom', name: 'Make your own', desc: 'Pick the pitch and speed yourself.', pitch: 0.75, rate: 0.95, custom: true },
+  ];
+  var FX = [
+    { id: 'giant', name: 'Gentle giant', desc: 'Lower and slower, in a soft cave echo.', rate: 0.8, warm: 5000, reverb: { size: 1.2, mix: 0.25 } },
+    { id: 'wobbly', name: 'Wobbly monster', desc: 'A wavy, wobbly voice, like a jelly monster.', rate: 0.88, vibrato: { speed: 7, depth: 0.0025 }, warm: 6000 },
+    { id: 'gremlin', name: 'Squeaky gremlin', desc: 'Fast and squeaky. Very silly.', rate: 1.32, warm: 7000, reverb: { size: 0.4, mix: 0.12 } },
+    { id: 'robo', name: 'Robo-monster', desc: 'A soft robot buzz mixed in. Might be a bit spooky for little kids.', rate: 0.9, ring: { freq: 32, mix: 0.45 }, warm: 5500 },
+  ];
+
+  var speechBadges = '<div class=badges><span class="badge good">free</span><span class="badge good">offline*</span><span class="badge good">en · de · jp</span><span class="badge meh">sounds different on each computer</span></div>';
+  var fxBadges = '<div class=badges><span class="badge good">offline</span><span class="badge good">private</span><span class="badge good">same on every computer</span><span class="badge meh">≈ 10 MB of clips per language</span><span class="badge meh">re-record when a lesson changes</span></div>';
+
+  var picked = null;
+  function cardHtml(c, kind) {
+    var sliders = c.custom ? '<div class=sliders>' +
+      '<label>Pitch <b id=pv>' + c.pitch + '</b><input type=range id=cp min=0.1 max=2 step=0.05 value=' + c.pitch + '></label>' +
+      '<label>Speed <b id=rv>' + c.rate + '</b><input type=range id=cr min=0.5 max=1.5 step=0.05 value=' + c.rate + '></label></div>' : '';
+    return '<div class=card data-kind=' + kind + ' data-id=' + c.id + '>' +
+      '<h3>' + c.name + '</h3><p>' + c.desc + '</p>' + sliders +
+      (kind === 'speech' ? speechBadges : fxBadges) +
+      (kind === 'fx' ? '<span class=fx-only hidden>English sample only</span>' : '') +
+      '<div class=actions><button class=play>▶ Play</button>' +
+      '<label class=pick><input type=radio name=pick value="' + kind + ':' + c.id + '"> Pick this</label></div></div>';
+  }
+  document.getElementById('speechCards').innerHTML = SPEECH.map(function (c) { return cardHtml(c, 'speech'); }).join('') +
+    '<p class=note style="grid-column:1/-1">* Offline only with voices that run on this computer. In Chrome the "Google …" voices, and in Edge the "… Online (Natural)" voices, send the words to a server, and that would include bits of the kid\'s code from typo hints. The game would use voices on the computer only.</p>';
+  document.getElementById('fxCards').innerHTML = FX.map(function (c) { return cardHtml(c, 'fx'); }).join('');
+
+  var custom = SPEECH[SPEECH.length - 1];
+  function bindSlider(id, out, key) {
+    var el = document.getElementById(id);
+    el.oninput = function () { custom[key] = +el.value; document.getElementById(out).textContent = el.value; showChoice(); };
+  }
+  bindSlider('cp', 'pv', 'pitch');
+  bindSlider('cr', 'rv', 'rate');
+
+  function find(kind, id) { return (kind === 'speech' ? SPEECH : FX).filter(function (c) { return c.id === id; })[0]; }
+  function play(kind, id) {
+    var c = find(kind, id);
+    if (kind === 'speech') speakWeb(document.getElementById('spoken').value, c);
+    else playFx(c);
+  }
+  document.querySelector('.main').addEventListener('click', function (e) {
+    var btn = e.target.closest('.play');
+    if (!btn) return;
+    var card = btn.closest('.card');
+    play(card.dataset.kind, card.dataset.id);
+  });
+  document.getElementById('speakBtn').onclick = function () {
+    if (bubble.classList.contains('speaking')) { stopAll(); return; }
+    var p = picked || 'speech:big';
+    play(p.split(':')[0], p.split(':')[1]);
+  };
+
+  // ---------- the pick ----------
+  function showChoice() {
+    var name = document.getElementById('choiceName'), cfg = document.getElementById('choiceCfg');
+    if (!picked) { name.textContent = 'nothing yet'; cfg.textContent = ''; return; }
+    var kind = picked.split(':')[0], c = find(kind, picked.split(':')[1]);
+    name.textContent = c.name + (kind === 'speech' ? ' (browser voice)' : ' (recorded clips + effects)');
+    var o = {};
+    Object.keys(c).forEach(function (k) { if (['name', 'desc', 'custom'].indexOf(k) < 0) o[k] = c[k]; });
+    cfg.textContent = kind + ' ' + JSON.stringify(o);
+    try { localStorage.monsterVoicePick = picked; } catch (e) {}
+  }
+  document.querySelector('.main').addEventListener('change', function (e) {
+    if (e.target.name === 'pick') { picked = e.target.value; showChoice(); }
+  });
+  document.getElementById('copyCfg').onclick = function () {
+    var t = document.getElementById('choiceName').textContent + ' ' + document.getElementById('choiceCfg').textContent;
+    navigator.clipboard && navigator.clipboard.writeText(t);
+  };
+  try {
+    var saved = localStorage.monsterVoicePick;
+    var r = saved && document.querySelector('input[name=pick][value="' + saved + '"]');
+    if (r) { r.checked = true; picked = saved; showChoice(); }
+  } catch (e) {}
+
+  // ---------- language + line ----------
+  function render() {
+    var html = lineById(lineId).html(lang);
+    document.getElementById('bubbleText').innerHTML = html;
+    document.getElementById('spoken').value = speakable(html, lang);
+    Array.prototype.forEach.call(document.querySelectorAll('.fx-only'), function (el) { el.hidden = lang === 'en'; });
+  }
+  var linesEl = document.getElementById('lines');
+  linesEl.innerHTML = LINES.map(function (l) {
+    return '<button class=chip data-line=' + l.id + ' aria-pressed=' + (l.id === lineId) + '>' + l.label + '</button>';
+  }).join('');
+  linesEl.onclick = function (e) {
+    var b = e.target.closest('[data-line]');
+    if (!b) return;
+    lineId = b.dataset.line;
+    linesEl.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', c === b); });
+    stopAll(); render();
+  };
+  var langsEl = document.getElementById('langs');
+  langsEl.onclick = function (e) {
+    var b = e.target.closest('[data-lang]');
+    if (!b) return;
+    lang = b.dataset.lang;
+    document.documentElement.lang = BCP[lang];
+    langsEl.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', c === b); });
+    stopAll(); fillVoices(); render();
+  };
+  render();
+})();
+</script>
+</body>
+</html>
